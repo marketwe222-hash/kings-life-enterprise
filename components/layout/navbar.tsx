@@ -95,10 +95,10 @@ export function Navbar() {
         </div>
         <div className="flex items-center gap-3">
           <a
-            href="mailto:kingslifeenterprise@gmail.com"
+            href="mailto:kingslifeenterpriseltd@gmail.com"
             className="opacity-75 hover:opacity-100 transition-opacity"
           >
-            ✉ kingslifeenterprise@gmail.com
+            ✉ kingslifeenterpriseltd@gmail.com
           </a>
           <span className="opacity-40">•</span>
           <a
@@ -424,10 +424,10 @@ export function Navbar() {
                   📞 +237 652 220 880
                 </a>
                 <a
-                  href="mailto:kingslifeenterprise@gmail.com"
+                  href="mailto:kingslifeenterpriseltd@gmail.com"
                   className="text-sm text-[var(--color-primary-700)] flex items-center gap-2 hover:text-[var(--color-primary-900)]"
                 >
-                  ✉ kingslifeenterprise@gmail.com
+                  ✉ kingslifeenterpriseltd@gmail.com
                 </a>
                 <p className="text-xs text-[var(--color-primary-500)] flex items-center gap-2">
                   📍 Obili, Yaoundé, Cameroon

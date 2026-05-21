@@ -753,7 +753,7 @@ export default function PlantationsPage() {
               </div>
               <div className="flex items-center justify-center gap-2">
                 <Mail size={15} />
-                <span>kingslifeenterprise@gmail.com</span>
+                <span>kingslifeenterpriseltd@gmail.com</span>
               </div>
               <div className="flex items-center justify-center gap-2">
                 <MapPin size={15} />

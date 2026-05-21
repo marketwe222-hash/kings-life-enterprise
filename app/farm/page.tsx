@@ -995,7 +995,7 @@ export default function OurFarmPage() {
                   📞 Call +237 652 220 880
                 </motion.a>
                 <motion.a
-                  href="mailto:kingslifeenterprise@gmail.com"
+                  href="mailto:kingslifeenterpriseltd@gmail.com"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.97 }}
                   className="px-8 py-4 rounded-2xl font-bold text-sm text-center border border-white/20 bg-white/5"

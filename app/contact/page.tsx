@@ -53,9 +53,9 @@ const contactItems = [
   {
     icon: "✉️",
     label: "Email",
-    value: "kingslifeenterprise@gmail.com",
+    value: "kingslifeenterpriseltd@gmail.com",
     sub: "We reply within 24 hours",
-    href: "mailto:kingslifeenterprise@gmail.com",
+    href: "mailto:kingslifeenterpriseltd@gmail.com",
   },
   {
     icon: "📍",

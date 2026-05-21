@@ -1183,7 +1183,7 @@ export default function NurseriesPage() {
                     <Phone size={12} /> +237 652 220 880
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Mail size={12} /> kingslifeenterprise@gmail.com
+                    <Mail size={12} /> kingslifeenterpriseltd@gmail.com
                   </div>
                   <div className="flex items-center gap-1.5">
                     <MapPin size={12} /> Obili, Yaoundé

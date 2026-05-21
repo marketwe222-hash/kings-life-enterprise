@@ -920,7 +920,7 @@ export default function PoultryPage() {
                     <Phone size={13} /> +237 652 220 880
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Mail size={13} /> kingslifeenterprise@gmail.com
+                    <Mail size={13} /> kingslifeenterpriseltd@gmail.com
                   </div>
                   <div className="flex items-center gap-1.5">
                     <MapPin size={13} /> Obili, Yaoundé
