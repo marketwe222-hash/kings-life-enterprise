@@ -1,26 +1,345 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════════
+   KINGS LIFE — Design Tokens  (Gettree-matched palette)
+   Primary   → Forest Green  (#2e8b47 family) — buttons, accents
+   Secondary → Deep Green    (#0d3b1e family) — header, logo bar
+   Tertiary  → Pure White    (#ffffff / neutral family) — page bg
+   Feel      → Clean white sections + deep green header + wave dividers
+   ═══════════════════════════════════════════════════════════════════ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Primary: Forest / Button Green ────────────────────────────── */
+  --color-primary-50: #e8f5ec;
+  --color-primary-100: #c8e6d0;
+  --color-primary-200: #a2d4b0;
+  --color-primary-300: #72be8a;
+  --color-primary-400: #4cad63;
+  --color-primary-500: #2e8b47; /* CTA buttons, active nav */
+  --color-primary-600: #267a3d;
+  --color-primary-700: #1e6b35; /* headings, hover states */
+  --color-primary-800: #165729;
+  --color-primary-900: #0d3b1e; /* header bar, logo background */
+  --color-primary-950: #071d0e;
+
+  /* ── Secondary: Deep Header Green ──────────────────────────────── */
+  --color-secondary-50: #e6efe8;
+  --color-secondary-100: #b8d4bc;
+  --color-secondary-200: #8ab890;
+  --color-secondary-300: #5c9c64;
+  --color-secondary-400: #3a8048;
+  --color-secondary-500: #226633;
+  --color-secondary-600: #1a5229;
+  --color-secondary-700: #133e1f;
+  --color-secondary-800: #0d3b1e; /* same as primary-900 — nav bar */
+  --color-secondary-900: #071d0e;
+  --color-secondary-950: #030f07;
+
+  /* ── Tertiary: White / Neutral ──────────────────────────────────── */
+  --color-tertiary-50: #ffffff;
+  --color-tertiary-100: #f8fafc;
+  --color-tertiary-200: #f1f5f1;
+  --color-tertiary-300: #e2e8e2;
+  --color-tertiary-400: #c8d4c8;
+  --color-tertiary-500: #9aaa9a;
+  --color-tertiary-600: #6b7a6b;
+  --color-tertiary-700: #4a574a;
+  --color-tertiary-800: #2a322a;
+  --color-tertiary-900: #141a14;
+
+  /* ── Page background: clean white (Gettree style) ───────────────── */
+  --gradient-page: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f4faf5 60%,
+    #e8f5ec 100%
+  );
+  --gradient-page-radial:
+    radial-gradient(
+      ellipse at 10% 0%,
+      rgba(46, 139, 71, 0.06) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 90% 100%,
+      rgba(13, 59, 30, 0.05) 0%,
+      transparent 55%
+    );
+
+  /* ── Hero gradient: deep-to-mid green (like the wave footer) ────── */
+  --gradient-hero: linear-gradient(
+    135deg,
+    #0d3b1e 0%,
+    #1e6b35 50%,
+    #2e8b47 100%
+  );
+
+  /* ── Accent gradients ───────────────────────────────────────────── */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #2e8b47 0%,
+    #1e6b35 60%,
+    #0d3b1e 100%
+  );
+  --gradient-secondary: linear-gradient(135deg, #1e6b35 0%, #0d3b1e 100%);
+  --gradient-mixed: linear-gradient(135deg, #4cad63 0%, #0d3b1e 100%);
+
+  /* ── Glass surfaces ─────────────────────────────────────────────── */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-bg-strong: rgba(255, 255, 255, 0.95);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(46, 139, 71, 0.15);
+  --glass-border-subtle: rgba(46, 139, 71, 0.07);
+  --glass-blur: blur(16px);
+  --glass-blur-sm: blur(8px);
+  --glass-shadow:
+    0 8px 32px rgba(46, 139, 71, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --glass-shadow-lg:
+    0 20px 60px rgba(13, 59, 30, 0.14), 0 8px 24px rgba(0, 0, 0, 0.07);
+
+  /* ── Semantic aliases ───────────────────────────────────────────── */
+  --color-bg: transparent;
+  --color-surface: var(--glass-bg);
+  --color-surface-raised: var(--glass-bg-strong);
+  --color-border: var(--glass-border);
+  --color-text: #0d3b1e; /* deep green for headings */
+  --color-text-muted: #267a3d;
+  --color-text-subtle: #4a7a52;
+
+  --color-accent: var(--color-primary-500); /* #2e8b47 */
+  --color-accent-hover: var(--color-primary-700); /* #1e6b35 */
+  --color-accent-light: var(--color-primary-50); /* #e8f5ec */
+
+  --color-link: var(--color-primary-700);
+  --color-link-hover: var(--color-primary-900);
+
+  /* ── State colors ───────────────────────────────────────────────── */
+  --color-success: var(--color-primary-500);
+  --color-success-bg: rgba(232, 245, 236, 0.9);
+  --color-info: #2e6b8b; /* teal-blue for info only */
+  --color-info-bg: rgba(232, 245, 252, 0.8);
+  --color-warning: #d97706;
+  --color-warning-bg: rgba(255, 251, 235, 0.8);
+  --color-danger: #dc2626;
+  --color-danger-bg: rgba(254, 242, 242, 0.8);
+
+  /* ── Shadows ────────────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+
+  /* ── Radius ─────────────────────────────────────────────────────── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ── Transition ─────────────────────────────────────────────────── */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ═══════════════════════════════════════════════════════════════════
+   DARK MODE  — deep forest night
+   ═══════════════════════════════════════════════════════════════════ */
+.dark {
+  --gradient-page: linear-gradient(
+    135deg,
+    #030f07 0%,
+    #071d0e 30%,
+    #0d3b1e 60%,
+    #071d0e 100%
+  );
+  --gradient-page-radial:
+    radial-gradient(
+      ellipse at 20% 10%,
+      rgba(46, 139, 71, 0.22) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 80% 80%,
+      rgba(13, 59, 30, 0.3) 0%,
+      transparent 45%
+    );
+
+  --glass-bg: rgba(7, 29, 14, 0.6);
+  --glass-bg-strong: rgba(7, 29, 14, 0.85);
+  --glass-bg-subtle: rgba(7, 29, 14, 0.3);
+  --glass-border: rgba(46, 139, 71, 0.18);
+  --glass-border-subtle: rgba(46, 139, 71, 0.07);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --glass-shadow-lg:
+    0 20px 60px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  --color-bg: transparent;
+  --color-surface: var(--glass-bg);
+  --color-surface-raised: var(--glass-bg-strong);
+  --color-border: var(--glass-border);
+  --color-text: #e8f5ec;
+  --color-text-muted: #a2d4b0;
+  --color-text-subtle: #72be8a;
+
+  --color-accent: var(--color-primary-400); /* #4cad63 */
+  --color-accent-hover: var(--color-primary-300); /* #72be8a */
+  --color-accent-light: rgba(7, 29, 14, 0.7);
+
+  --color-link: var(--color-primary-300);
+  --color-link-hover: var(--color-primary-200);
+
+  --color-success: var(--color-primary-400);
+  --color-success-bg: rgba(7, 29, 14, 0.6);
+  --color-info: #60a5c0;
+  --color-info-bg: rgba(10, 22, 35, 0.6);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(28, 20, 7, 0.6);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(45, 10, 10, 0.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ═══════════════════════════════════════════════════════════════════
+   BASE RESETS
+   ═══════════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+html {
+  min-height: 100%;
+  background: var(--gradient-page);
+  background-attachment: fixed;
+}
+
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--gradient-page-radial);
+  pointer-events: none;
+  z-index: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background: transparent;
+  color: var(--color-text);
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: color var(--transition-base);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   GLASS UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════ */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-lg);
+}
+
+.glass-subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border-subtle);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-xl);
+}
+
+/* ── Gradient text ──────────────────────────────────────────────── */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-mixed {
+  background: var(--gradient-mixed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Gradient buttons ───────────────────────────────────────────── */
+.btn-gradient {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+.btn-gradient:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* ── Focus ring ─────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(46, 139, 71, 0.35);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(46, 139, 71, 0.6);
+}
+
+/* ── Selection ──────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(46, 139, 71, 0.2);
+  color: var(--color-primary-900);
+}
+.dark ::selection {
+  background-color: rgba(46, 139, 71, 0.35);
+  color: var(--color-primary-100);
 }
