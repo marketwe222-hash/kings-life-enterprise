@@ -9,6 +9,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/logo";
+import { WHATSAPP_BOOKING_URL } from "@/lib/whatsapp";
 import { usePathname } from "next/navigation";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -265,7 +266,9 @@ export function Navbar() {
               whileTap={{ scale: 0.97 }}
             >
               <Link
-                href="#book"
+                href={WHATSAPP_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-md flex items-center gap-1.5"
                 style={{ background: "var(--gradient-primary)" }}
               >
@@ -386,7 +389,9 @@ export function Navbar() {
                 }}
               >
                 <Link
-                  href="#book"
+                  href={WHATSAPP_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
                   className="block rounded-xl px-4 py-2.5 text-center text-sm font-semibold mt-3 text-white"
                   style={{ background: "var(--gradient-primary)" }}

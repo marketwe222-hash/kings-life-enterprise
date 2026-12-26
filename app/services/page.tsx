@@ -7,6 +7,7 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { photo } from "@/lib/images";
+import { WHATSAPP_BOOKING_URL } from "@/lib/whatsapp";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -326,7 +327,9 @@ function ServiceCard({
               whileTap={{ scale: 0.97 }}
             >
               <Link
-                href="#book"
+                href={WHATSAPP_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold"
                 style={{
                   background: "var(--color-primary-50)",
@@ -776,7 +779,9 @@ export default function ServicesPage() {
                 whileTap={{ scale: 0.97 }}
               >
                 <Link
-                  href="#book"
+                  href={WHATSAPP_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 font-bold text-sm bg-white shadow-lg"
                   style={{ color: "var(--color-primary-800)" }}
                 >

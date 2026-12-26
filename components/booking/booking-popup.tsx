@@ -1,15 +1,17 @@
 "use client";
 
 // components/booking/booking-popup.tsx
-// "Book a consultation" button that stays in the corner, and a small card
-// that opens by itself from time to time.
+// "Book a consultation" button that stays in the corner and opens WhatsApp,
+// and a small card that opens by itself from time to time. The card also
+// offers a form, whose requests go to Dashboard > Bookings.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, CheckCircle2, X } from "lucide-react";
+import { CheckCircle2, MessageCircle, X } from "lucide-react";
 import { bookSession } from "@/app/actions/booking";
 import { MAX_DAYS_AHEAD, TIMES, TOPICS, cameroonDay, dayProblem } from "@/lib/booking";
+import { WHATSAPP_BOOKING_URL } from "@/lib/whatsapp";
 
 // ── When the card opens by itself. Change these numbers to taste. ─────
 const FIRST_AFTER_SECONDS = 20;
@@ -43,7 +45,7 @@ export function BookingPopup() {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef<HTMLAnchorElement>(null);
   const opened = useRef(false);
 
   const isPublicPage = !/^\/(dashboard|auth)(\/|$)/.test(pathname);
@@ -72,13 +74,13 @@ export function BookingPopup() {
     buttonRef.current?.focus({ preventScroll: true });
   }, []);
 
-  // Any link to "#book" on the site opens the form.
+  // Any link to "#book" on the site opens the card.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const el = e.target instanceof Element ? e.target : null;
       if (!el?.closest('a[href$="#book"]')) return;
       e.preventDefault();
-      setView("form");
+      setView("invite");
     };
     // "true": run before the page's own link handling
     document.addEventListener("click", onClick, true);
@@ -95,6 +97,14 @@ export function BookingPopup() {
 
   if (!isPublicPage) return null;
 
+  function rememberBooking() {
+    try {
+      localStorage.setItem(BOOKED_KEY, String(Date.now()));
+    } catch {
+      // Private browsing: the card may simply open again later.
+    }
+  }
+
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
@@ -106,11 +116,7 @@ export function BookingPopup() {
     try {
       const result = await bookSession(form);
       if (!result.ok) return setError(result.error);
-      try {
-        localStorage.setItem(BOOKED_KEY, String(Date.now()));
-      } catch {
-        // Private browsing: the card may simply open again later.
-      }
+      rememberBooking();
       setView("done");
     } catch {
       setError("We could not reach the server. Check your connection and try again.");
@@ -159,18 +165,31 @@ export function BookingPopup() {
                   Planning a farm, or want more from the one you have? Book a
                   consultation with our team and choose the day that suits you.
                 </p>
-                <div className="mt-4 flex gap-2">
+                <a
+                  href={WHATSAPP_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    rememberBooking();
+                    close();
+                  }}
+                  className={`${primary} mt-4 flex w-full items-center justify-center gap-2`}
+                >
+                  <MessageCircle size={18} />
+                  Book on WhatsApp
+                </a>
+                <div className="mt-2 flex justify-between text-sm font-semibold text-[var(--color-primary-800)]">
                   <button
                     type="button"
-                    className={`${primary} flex-1`}
                     onClick={() => setView("form")}
+                    className="rounded-lg px-2 py-2 hover:bg-[var(--color-primary-50)]"
                   >
-                    Book a session
+                    Use the form instead
                   </button>
                   <button
                     type="button"
                     onClick={close}
-                    className="rounded-xl px-4 py-3 text-sm font-semibold text-[var(--color-primary-800)] hover:bg-[var(--color-primary-50)]"
+                    className="rounded-lg px-2 py-2 hover:bg-[var(--color-primary-50)]"
                   >
                     Not now
                   </button>
@@ -242,16 +261,17 @@ export function BookingPopup() {
         )}
       </AnimatePresence>
 
-      <button
+      <a
         ref={buttonRef}
-        type="button"
-        onClick={() => (view === "closed" ? setView("form") : close())}
-        aria-expanded={view !== "closed"}
+        href={WHATSAPP_BOOKING_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={rememberBooking}
         className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[var(--color-primary-600)] px-5 py-3 text-sm font-bold text-white shadow-xl ring-2 ring-white/70 hover:bg-[var(--color-primary-700)] transition-colors"
       >
-        <CalendarDays size={18} />
+        <MessageCircle size={18} />
         Book a consultation
-      </button>
+      </a>
     </div>
   );
 }

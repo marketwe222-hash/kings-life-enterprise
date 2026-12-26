@@ -6,6 +6,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
+import { WHATSAPP_BOOKING_URL } from "@/lib/whatsapp";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -651,7 +652,9 @@ export default function AboutPage() {
                 whileTap={{ scale: 0.97 }}
               >
                 <Link
-                  href="#book"
+                  href={WHATSAPP_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-sm bg-white shadow-lg"
                   style={{ color: "var(--color-primary-800)" }}
                 >
