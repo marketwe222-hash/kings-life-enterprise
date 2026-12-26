@@ -32,7 +32,7 @@ const milestones = [
     description:
       "Kings Life SARL was founded on 3 hectares of land in Obili, Yaoundé, with a single dream — to bring honest, organic food to Cameroonian families.",
     image:
-      photo("photo-1500382017468-9049fed747ef", 800),
+      photo("preparing-new-land", 800),
     icon: "🌱",
   },
   {
@@ -41,7 +41,7 @@ const milestones = [
     description:
       "Our first full harvest of plantain and cassava — 4 tonnes delivered to local markets. The farm survived COVID-19 disruptions through direct community sales.",
     image:
-      photo("photo-1574323347407-f5e1ad6d020b", 800),
+      photo("plantain-harvest-motorbike", 800),
     icon: "🌾",
   },
   {
@@ -50,7 +50,7 @@ const milestones = [
     description:
       "We opened our on-site nursery, propagating over 5,000 seedlings in year one. Local farmers began sourcing certified planting material directly from us.",
     image:
-      photo("photo-1416879595882-3373a0480b5b", 800),
+      photo("palm-nursery-green", 800),
     icon: "🪴",
   },
   {
@@ -68,7 +68,7 @@ const milestones = [
     description:
       "Received formal recognition from Cameroon's Ministry of Agriculture for our sustainable farming practices and zero-chemical commitment.",
     image:
-      photo("photo-1560493676-04071c5f467b", 800),
+      photo("vertical-vegetable-garden", 800),
     icon: "🏆",
   },
   {
@@ -77,7 +77,7 @@ const milestones = [
     description:
       "The farm expanded to 50+ hectares across two sites. We now supply restaurants, wholesale markets and individual families across Yaoundé every week.",
     image:
-      photo("photo-1625246333195-78d9c38ad449", 800),
+      photo("palm-plantation-view", 800),
     icon: "🗺️",
   },
 ];
@@ -89,7 +89,7 @@ const zones = [
     hectares: "32 ha",
     crops: "Plantain · Cassava · Maize · Cocoa · Palm Oil",
     image:
-      photo("photo-1500382017468-9049fed747ef", 900),
+      photo("palm-harvest-under-trees", 900),
     description:
       "Our main cultivation fields stretch across 32 hectares of fertile Cameroonian soil. Enriched with organic compost and managed with zero synthetic chemicals.",
     color: "#2e8b47",
@@ -109,7 +109,7 @@ const zones = [
     hectares: "4 ha",
     crops: "Fruit Trees · Ornamentals · Medicinal Plants",
     image:
-      photo("photo-1749372527996-6db07fc8a0a1", 900),
+      photo("young-seedlings-shade-house", 900),
     description:
       "Shade houses and open nursery beds producing 15,000+ seedlings per season. The propagation hub for our farm and external clients alike.",
     color: "#0d9488",
@@ -119,7 +119,7 @@ const zones = [
     hectares: "12 ha",
     crops: "Irrigation · Rainwater Harvesting · Organic Compost",
     image:
-      photo("photo-1530836369250-ef72a3f5cda8", 900),
+      photo("water-pond", 900),
     description:
       "A network of water channels, storage tanks and composting bays forms the backbone of our closed-loop farming system. Nothing goes to waste.",
     color: "#2563eb",
@@ -179,33 +179,33 @@ const team = [
 // ── Gallery ───────────────────────────────────────────────────────────
 const gallery = [
   {
-    src: photo("photo-1625246333195-78d9c38ad449", 800),
-    caption: "Maize rows at sunrise",
+    src: photo("palm-harvest-under-trees"),
+    caption: "Palm harvest under the trees",
     span: "col-span-2 row-span-2",
   },
   {
-    src: photo("photo-1574323347407-f5e1ad6d020b", 600),
-    caption: "Harvest season",
+    src: photo("bagging-the-harvest"),
+    caption: "Bagging the harvest",
     span: "col-span-1 row-span-1",
   },
   {
-    src: photo("photo-1560493676-04071c5f467b", 600),
-    caption: "Poultry free-range paddock",
+    src: photo("vertical-vegetable-garden"),
+    caption: "Vertical vegetable garden",
     span: "col-span-1 row-span-1",
   },
   {
-    src: photo("photo-1416879595882-3373a0480b5b", 600),
-    caption: "Nursery seedlings",
+    src: photo("checking-nursery-seedlings"),
+    caption: "Checking the nursery seedlings",
     span: "col-span-1 row-span-2",
   },
   {
-    src: photo("photo-1530836369250-ef72a3f5cda8", 600),
-    caption: "Irrigation channels",
-    span: "col-span-1 row-span-1",
+    src: photo("fresh-cucumbers"),
+    caption: "Fresh cucumbers",
+    span: "col-span-1 row-span-2",
   },
   {
-    src: photo("photo-1500382017468-9049fed747ef", 600),
-    caption: "Plantation fields at dusk",
+    src: photo("plantain-field-dusk"),
+    caption: "Plantain field at dusk",
     span: "col-span-2 row-span-1",
   },
 ];
@@ -234,7 +234,7 @@ function ParallaxHero() {
     <section ref={ref} className="relative h-screen overflow-hidden">
       <motion.div className="absolute inset-0" style={{ y }}>
         <img
-          src={photo("photo-1625246333195-78d9c38ad449", 1920)}
+          src={photo("oil-palms")}
           alt="Kings Life Farm"
           className="w-full h-full object-cover scale-110"
         />
@@ -658,8 +658,8 @@ export default function OurFarmPage() {
             >
               <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                 <img
-                  src={photo("photo-1500382017468-9049fed747ef", 800)}
-                  alt="Farm aerial"
+                  src={photo("palm-plantation-view")}
+                  alt="Palm plantation"
                   className="w-full h-80 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />

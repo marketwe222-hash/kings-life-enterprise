@@ -663,7 +663,7 @@ export default function ContactPage() {
                 style={{ height: "180px" }}
               >
                 <img
-                  src={photo("photo-1500382017468-9049fed747ef", 800)}
+                  src={photo("young-palms")}
                   alt="Kings Life Farm"
                   className="w-full h-full object-cover"
                 />

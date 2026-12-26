@@ -24,6 +24,8 @@ export async function deleteImage(id: string): Promise<boolean> {
   await requireAdmin();
   const image = await prisma.image.findUnique({ where: { id: String(id) } });
   if (!image) return true;
+  // Photos outside uploads/ are written into the website pages.
+  if (!image.key.startsWith("uploads/")) return false;
   const { count } = await prisma.image.deleteMany({
     where: {
       id: image.id,
@@ -33,14 +35,10 @@ export async function deleteImage(id: string): Promise<boolean> {
     },
   });
   if (count === 0) return false;
-  // The site's original photos (photos/… and images/…) are also written into
-  // the pages, so only uploaded files are removed from R2.
-  if (image.key.startsWith("uploads/")) {
-    try {
-      await deleteObject(image.key);
-    } catch (err) {
-      console.error(`Could not delete ${image.key} from R2:`, err);
-    }
+  try {
+    await deleteObject(image.key);
+  } catch (err) {
+    console.error(`Could not delete ${image.key} from R2:`, err);
   }
   revalidatePath("/dashboard/images");
   return true;

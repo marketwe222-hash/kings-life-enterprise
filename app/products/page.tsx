@@ -88,7 +88,7 @@ const products: Product[] = [
     variants: ["Tray of 30", "Crate of 360"],
     unit: "Per tray / crate",
     minOrder: "1 tray",
-    unsplashId: "photo-1587486913049-53fc88980cfc",
+    unsplashId: "egg-trays",
   },
   {
     id: "day-old-chicks",
@@ -115,7 +115,7 @@ const products: Product[] = [
     badge: "Organic",
     unit: "Per bunch / kg",
     minOrder: "10 bunches",
-    unsplashId: "photo-1528825871115-3581a5387919",
+    unsplashId: "plantain-harvest-motorbike",
   },
   {
     id: "cassava",
@@ -155,7 +155,7 @@ const products: Product[] = [
     variants: ["Tomato", "Pepper", "Leafy greens", "Mixed tray"],
     unit: "Per tray / piece",
     minOrder: "1 tray (50 seedlings)",
-    unsplashId: "photo-1416879595882-3373a0480b5b",
+    unsplashId: "vegetable-beds",
   },
   {
     id: "fruit-tree-saplings",
@@ -168,7 +168,7 @@ const products: Product[] = [
     variants: ["Avocado", "Citrus", "Mango", "Pawpaw"],
     unit: "Per sapling",
     minOrder: "5 saplings",
-    unsplashId: "photo-1523348837708-15d4a09cfac2",
+    unsplashId: "checking-nursery-seedlings",
   },
   {
     id: "organic-compost",
@@ -235,7 +235,7 @@ const products: Product[] = [
     variants: ["On-site visit", "Remote (video call)"],
     unit: "Per engagement",
     minOrder: "1 session",
-    unsplashId: "photo-1500382017468-9049fed747ef",
+    unsplashId: "preparing-new-land",
   },
   {
     id: "growth-consult",
@@ -249,7 +249,7 @@ const products: Product[] = [
     badge: "Popular",
     unit: "Per month / quarter",
     minOrder: "1 month",
-    unsplashId: "photo-1625246333195-78d9c38ad449",
+    unsplashId: "field-survey",
   },
 ];
 

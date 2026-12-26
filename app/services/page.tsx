@@ -80,7 +80,7 @@ const services = [
     tagline: "Rooted in rich Cameroonian soil",
     color: "#2e8b47",
     colorLight: "#e8f5ec",
-    unsplashId: "photo-1528825871115-3581a5387919",
+    unsplashId: "plantain-harvest-motorbike",
     description:
       "Our plantation division cultivates plantain and cassava across several hectares of fertile land in the Centre Region. Chemical-free farming, traditional knowledge, and modern agronomy combine to deliver outstanding yields.",
     features: [
@@ -104,7 +104,7 @@ const services = [
     tagline: "Certified seedlings for stronger farms",
     color: "#0d9488", // teal for nurseries
     colorLight: "#ccfbf1",
-    unsplashId: "photo-1416879595882-3373a0480b5b",
+    unsplashId: "nursery-seedlings",
     description:
       "Our nursery supplies certified, disease-resistant planting material to smallholder farmers across the region. From plantain suckers to vegetable seedlings and fruit tree saplings — every plant leaves our nursery healthy and ready to thrive.",
     features: [
@@ -128,7 +128,7 @@ const services = [
     tagline: "Expert guidance from seed to profit",
     color: "#4338ca", // indigo for consultancy
     colorLight: "#ede9fe",
-    unsplashId: "photo-1500382017468-9049fed747ef",
+    unsplashId: "land-survey-gps",
     description:
       "Whether you're starting from scratch or scaling an existing operation, our certified agronomists will visit your site, assess your land, and deliver a practical, actionable farm plan tailored to your goals and budget.",
     features: [
@@ -625,9 +625,9 @@ export default function ServicesPage() {
               <div className="grid grid-cols-2 gap-3">
                 {[
                   { id: "photo-1548550023-2bdb3c5beed7", span: "" },
-                  { id: "photo-1416879595882-3373a0480b5b", span: "" },
+                  { id: "young-seedlings-shade-house", span: "" },
                   {
-                    id: "photo-1528825871115-3581a5387919",
+                    id: "palm-seedlings-in-bags",
                     span: "col-span-2",
                   },
                 ].map((img, i) => (

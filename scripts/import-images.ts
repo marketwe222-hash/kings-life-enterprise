@@ -3,12 +3,17 @@
 // it in the database, so it appears in Dashboard > Images.
 //   npm run images:import
 //   npm run images:import -- --dry-run   show what would happen, change nothing
+//   npm run images:import -- --gallery   also swap the stock photos in the
+//                                        homepage gallery for the farm's own
+// Photos in new-images/site/ are used on the pages, so they keep their file
+// name in R2: site/palm-fruit-bunches.jpg becomes site/palm-fruit-bunches.webp
 // Safe to run again: photos that are already saved are skipped.
 import "dotenv/config";
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { replaceStockPhotos } from "../lib/gallery";
 import { imageUrl } from "../lib/images";
 import { prisma } from "../lib/prisma";
 import { isR2Ready, putObject } from "../lib/r2";
@@ -60,8 +65,13 @@ async function main() {
       // The name comes from the photo itself, so the same photo is never
       // stored twice, even after it is renamed.
       const hash = createHash("sha256").update(original).digest("hex").slice(0, 32);
-      const key = `uploads/${hash}.webp`;
-      if (await prisma.image.findUnique({ where: { key } })) {
+      const forPages = name.startsWith(`site${path.sep}`);
+      const key = forPages
+        ? `site/${path.parse(file).name}.webp`
+        : `uploads/${hash}.webp`;
+      const saved = await prisma.image.findUnique({ where: { key } });
+      // size 0: listed in the gallery, but the file was never uploaded
+      if (saved && saved.size > 0) {
         skipped++;
         console.log(`skipped   ${name} (already saved)`);
         continue;
@@ -79,15 +89,16 @@ async function main() {
         continue;
       }
       await putObject(key, data, "image/webp");
-      await prisma.image.create({
-        data: {
-          key,
-          alt: describe(file),
-          contentType: "image/webp",
-          size: data.length,
-          width: info.width,
-          height: info.height,
-        },
+      const details = {
+        contentType: "image/webp",
+        size: data.length,
+        width: info.width,
+        height: info.height,
+      };
+      await prisma.image.upsert({
+        where: { key },
+        update: details,
+        create: { key, alt: describe(file), ...details },
       });
       added++;
       console.log(`added     ${name} (${sizes})\n          ${imageUrl(key)}`);
@@ -103,6 +114,10 @@ async function main() {
   }
   if (!dryRun)
     console.log(`\nAdded ${added}, already saved ${skipped}, failed ${failed.length}.`);
+  if (process.argv.includes("--gallery") && !dryRun && !failed.length) {
+    const swapped = await replaceStockPhotos();
+    console.log(`Homepage gallery: ${swapped} stock photos replaced.`);
+  }
   if (failed.length) process.exitCode = 1;
 }
 

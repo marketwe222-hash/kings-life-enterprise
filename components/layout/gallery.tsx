@@ -12,7 +12,7 @@ const SHAPES = [
   "",
   "",
   "md:row-span-2",
-  "",
+  "md:row-span-2",
   "md:col-span-2",
 ];
 

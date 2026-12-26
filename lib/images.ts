@@ -10,8 +10,14 @@ const R2_URL = (process.env.NEXT_PUBLIC_R2_PUBLIC_URL ?? "")
 // Sizes stored in R2. Keep in sync with scripts/upload-images-to-r2.mjs
 const WIDTHS = [600, 900, 1920];
 
-/** A stock photo, by its Unsplash id, e.g. photo("photo-1500382017468-9049fed747ef", 900) */
+/**
+ * A photo on a page. `id` is either
+ *  - one of the farm's own photos: photo("palm-nursery-rows"), added to R2 by
+ *    "npm run images:import" from new-images/site/
+ *  - or a stock photo: photo("photo-1500382017468-9049fed747ef", 900)
+ */
 export function photo(id: string, width = 900): string {
+  if (!id.startsWith("photo-")) return `${R2_URL}/site/${id}.webp`;
   if (!R2_URL) {
     return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
   }

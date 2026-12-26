@@ -126,7 +126,7 @@ export function ImageLibrary({ images, total }: { images: LibraryImage[]; total:
                     type="button"
                     className={dangerButton}
                     disabled={!!busy || image.usedIn.length > 0}
-                    title={image.usedIn.length ? `Remove it from ${image.usedIn.join(" and ")} first` : undefined}
+                    title={image.usedIn.length ? `Still used: ${image.usedIn.join(", ")}` : undefined}
                     onClick={() => {
                       if (confirm("Delete this image for good? Any page using its link will lose it."))
                         run("Deleting…", async () => {

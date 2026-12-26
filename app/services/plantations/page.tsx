@@ -27,7 +27,7 @@ const crops = [
     name: "Plantain",
     icon: "🍌",
     image:
-      photo("photo-1571771894821-ce9b6c11b08e", 800),
+      photo("plantain-field-dusk", 800),
     tagline: "West Africa's staple crop",
     description: "Premium quality plantain from our organic farms",
     benefits: [
@@ -61,7 +61,7 @@ const crops = [
     name: "Cocoa",
     icon: "🍫",
     image:
-      photo("photo-1606312619070-d48b8c7b2f3e", 800),
+      photo("cocoa-seedlings", 800),
     tagline: "Premium beans for export",
     description: "Premium cocoa beans for export and local processing",
     benefits: ["Fair trade certified", "Rich flavor", "Sustainable farming"],
@@ -71,7 +71,7 @@ const crops = [
     name: "Palm Oil",
     icon: "🌴",
     image:
-      photo("photo-1587049352846-4a222e784d38", 800),
+      photo("palm-fruit-bunches", 800),
     tagline: "Ethical, sustainable extraction",
     description: "Sustainable palm oil production",
     benefits: ["High oil content", "Organic methods", "Ethical sourcing"],
@@ -81,7 +81,7 @@ const crops = [
     name: "Vegetables",
     icon: "🥬",
     image:
-      photo("photo-1597362925123-77861d3fbac7", 800),
+      photo("fresh-cucumbers", 800),
     tagline: "Fresh from field to table",
     description: "Fresh seasonal vegetables grown organically",
     benefits: ["Pesticide-free", "Daily harvest", "Local delivery"],
@@ -369,7 +369,7 @@ export default function PlantationsPage() {
         className="relative h-[65vh] min-h-[520px] flex items-center justify-center overflow-hidden"
         style={{
           backgroundImage:
-            `url('${photo("photo-1500382017468-9049fed747ef", 1600)}')`,
+            `url('${photo("palm-plantation-view")}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

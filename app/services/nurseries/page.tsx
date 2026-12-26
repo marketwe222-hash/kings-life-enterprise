@@ -688,7 +688,7 @@ export default function NurseriesPage() {
         {/* Right — full-bleed image mosaic */}
         <div className="relative lg:w-[55%] h-72 lg:h-auto overflow-hidden">
           <motion.img
-            src={photo("photo-1466692476868-aef1dfb1e735", 1200)}
+            src={photo("palm-nursery-green", 1200)}
             alt="Nursery"
             className="w-full h-full object-cover"
             initial={{ scale: 1.1 }}

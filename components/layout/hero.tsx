@@ -11,7 +11,7 @@ const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 const slides = [
   {
     image:
-      photo("photo-1625246333195-78d9c38ad449", 1920),
+      photo("palm-nursery-rows", 1920),
     title: "Modern Agriculture Solutions",
     description:
       "Innovative farming techniques for sustainable growth and maximum yield",
@@ -33,7 +33,7 @@ const slides = [
   },
   {
     image:
-      photo("photo-1592982537447-7440770cbfc9", 1920),
+      photo("palm-plantation-view", 1920),
     title: "Sustainable Farming Practices",
     description: "Eco-friendly solutions for long-term agricultural success",
     gradient: "from-lime-950/90 via-lime-900/70 to-lime-800/40",

@@ -42,6 +42,7 @@ export default async function ImagesPage({
             .filter(Boolean)
             .join(" · "),
           usedIn: [
+            !i.key.startsWith("uploads/") && "Website pages",
             i._count.galleryItems && "Gallery",
             i._count.posts && "Blog",
             i._count.products && "Products",
