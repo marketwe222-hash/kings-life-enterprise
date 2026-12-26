@@ -17,7 +17,8 @@ export type ProductInput = {
   unit: string;
   minOrder: string;
   variants: string[];
-  imageId: string | null;
+  /** Photos and videos, in order */
+  mediaIds: string[];
   published: boolean;
 };
 
@@ -63,6 +64,18 @@ export async function saveProduct(
     return { ok: false, error: "Please choose a category." };
   }
 
+  const mediaIds = [...new Set(input.mediaIds.map(String))].slice(0, 20);
+  const files = await prisma.image.findMany({
+    where: { id: { in: mediaIds } },
+    select: { id: true, contentType: true },
+  });
+  const media = mediaIds
+    .filter((m) => files.some((f) => f.id === m))
+    .map((imageId, sortOrder) => ({ imageId, sortOrder }));
+  // The card shows the first photo, or the first video if there is no photo.
+  const isPhoto = (m: { imageId: string }) =>
+    files.some((f) => f.id === m.imageId && !f.contentType.startsWith("video/"));
+
   const data = {
     name,
     description,
@@ -74,13 +87,16 @@ export async function saveProduct(
     variants: [
       ...new Set(input.variants.map((v) => text(v, 60)).filter(Boolean)),
     ].slice(0, 20),
-    imageId: input.imageId ? String(input.imageId) : null,
+    imageId: (media.find(isPhoto) ?? media[0])?.imageId ?? null,
     published: input.published === true,
   };
 
   if (id) {
     // The web address never changes, so links people shared keep working.
-    await prisma.product.update({ where: { id: String(id) }, data });
+    await prisma.product.update({
+      where: { id: String(id) },
+      data: { ...data, media: { deleteMany: {}, create: media } },
+    });
     refresh();
     return { ok: true, id };
   }
@@ -88,6 +104,7 @@ export async function saveProduct(
   const product = await prisma.product.create({
     data: {
       ...data,
+      media: { create: media },
       sortOrder: (last._max.sortOrder ?? -1) + 1,
       slug: await freeSlug(name, (slug) =>
         prisma.product.findUnique({ where: { slug } }),

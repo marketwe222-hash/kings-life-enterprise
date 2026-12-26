@@ -1,6 +1,5 @@
 // lib/posts.ts — server only. Published blog posts for the public pages.
-import { imageUrl } from "./images";
-import { toMedia } from "./media";
+import { stillUrl, toMedia } from "./media";
 import { prisma } from "./prisma";
 
 export type PostCard = {
@@ -21,14 +20,6 @@ const formatDate = (d: Date) =>
     timeZone: "Africa/Douala",
   });
 
-function coverUrl(
-  cover: { key: string; contentType: string; posterKey: string | null } | null,
-) {
-  if (!cover) return null;
-  if (!cover.contentType.startsWith("video/")) return imageUrl(cover.key);
-  return cover.posterKey ? imageUrl(cover.posterKey) : null;
-}
-
 export async function getPosts(take?: number): Promise<PostCard[]> {
   const posts = await prisma.post.findMany({
     where: { published: true },
@@ -44,7 +35,7 @@ export async function getPosts(take?: number): Promise<PostCard[]> {
     title: p.title,
     excerpt: p.excerpt || p.content.replace(/^## /gm, "").slice(0, 160),
     date: formatDate(p.publishedAt ?? p.createdAt),
-    cover: coverUrl(p.cover),
+    cover: stillUrl(p.cover),
     hasVideo: p.media.length > 0,
   }));
 }
@@ -65,7 +56,7 @@ export async function getPost(slug: string) {
     content: post.content,
     author: post.author?.name ?? null,
     date: formatDate(post.publishedAt ?? post.createdAt),
-    cover: coverUrl(post.cover),
+    cover: stillUrl(post.cover),
     // Posts written before videos were possible only have a cover
     media: post.media.length
       ? post.media.map((m) => toMedia(m.image))

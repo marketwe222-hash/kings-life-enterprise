@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { getAdmin } from "@/lib/admin";
 import { seedProducts } from "@/lib/catalogue";
-import { imageUrl } from "@/lib/images";
+import { toMedia } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { ProductEditor } from "./product-editor";
 
@@ -22,7 +22,10 @@ export default async function EditProductPage({
 
   const p = await prisma.product.findUnique({
     where: { id },
-    include: { image: true },
+    include: {
+      image: true,
+      media: { orderBy: { sortOrder: "asc" }, include: { image: true } },
+    },
   });
   if (!p) notFound();
   return (
@@ -41,7 +44,11 @@ export default async function EditProductPage({
         minOrder: p.minOrder ?? "",
         variants: p.variants,
         published: p.published,
-        image: p.image && { id: p.image.id, url: imageUrl(p.image.key) },
+        media: p.media.length
+          ? p.media.map((m) => toMedia(m.image))
+          : p.image
+            ? [toMedia(p.image)]
+            : [],
       }}
     />
   );

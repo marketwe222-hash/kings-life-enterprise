@@ -93,16 +93,21 @@ function ProductCard({
           />
 
           {/* Badge */}
-          {product.badge && (
-            <div className="absolute top-3 left-3">
+          <div className="absolute top-3 left-3 flex gap-1.5">
+            {product.badge && (
               <span
                 className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full text-white"
                 style={{ background: "var(--gradient-primary)" }}
               >
                 {product.badge}
               </span>
-            </div>
-          )}
+            )}
+            {product.media.some((m) => m.video) && (
+              <span className="rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white">
+                ▶ Video
+              </span>
+            )}
+          </div>
 
           {/* Category pill */}
           <div className="absolute top-3 right-3">

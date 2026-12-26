@@ -26,4 +26,13 @@ export function toMedia(row: {
   };
 }
 
+/** The picture that stands for a photo or video on a card. */
+export function stillUrl(
+  row: { key: string; contentType: string; posterKey: string | null } | null,
+) {
+  if (!row) return null;
+  if (!row.contentType.startsWith("video/")) return imageUrl(row.key);
+  return row.posterKey ? imageUrl(row.posterKey) : null;
+}
+
 export const MAX_VIDEO_MB = 100;

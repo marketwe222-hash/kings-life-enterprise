@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { getProducts } from "@/lib/catalogue";
 import { OrderForm } from "./order-form";
+import { ProductMedia } from "./product-media";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -60,20 +61,15 @@ export default async function ProductPage({ params }: Props) {
 
       <div className="grid items-start gap-8 px-6 py-8 lg:grid-cols-2 lg:gap-14">
         <div className="relative overflow-hidden rounded-3xl bg-[var(--color-primary-50)] lg:sticky lg:top-32">
-          {product.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={product.image}
-              alt={product.name}
-              className="aspect-[4/3] w-full object-cover lg:aspect-square lg:max-h-[calc(100vh-10rem)]"
-            />
+          {product.media.length > 0 ? (
+            <ProductMedia key={product.slug} media={product.media} name={product.name} />
           ) : (
             <div className="flex aspect-[4/3] items-center justify-center text-8xl" aria-hidden="true">
               {product.emoji}
             </div>
           )}
           {product.badge && (
-            <span className="absolute left-4 top-4 rounded-full bg-[var(--color-primary-700)] px-4 py-1.5 text-sm font-bold text-white">
+            <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-[var(--color-primary-700)] px-4 py-1.5 text-sm font-bold text-white">
               {product.badge}
             </span>
           )}

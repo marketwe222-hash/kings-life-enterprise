@@ -30,6 +30,7 @@ export async function deleteImage(id: string): Promise<boolean> {
     where: {
       id: image.id,
       products: { none: {} },
+      productMedia: { none: {} },
       galleryItems: { none: {} },
       posts: { none: {} },
       postMedia: { none: {} },

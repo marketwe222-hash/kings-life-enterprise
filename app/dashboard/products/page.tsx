@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/admin";
 import { seedProducts } from "@/lib/catalogue";
-import { imageUrl } from "@/lib/images";
+import { stillUrl } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { ProductList } from "./product-list";
 
@@ -20,7 +20,7 @@ export default async function ProductsPage() {
         name: p.name,
         category: p.category.name,
         published: p.published,
-        image: p.image ? imageUrl(p.image.key) : null,
+        image: stillUrl(p.image),
       }))}
     />
   );

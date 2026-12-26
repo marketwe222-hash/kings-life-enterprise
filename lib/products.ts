@@ -2,6 +2,8 @@
 // They are copied into the database the first time an admin opens
 // Dashboard > Products. From then on they are managed there, not here.
 
+import type { Media } from "./media";
+
 export type StarterProduct = {
   /** Web address of the product: /products/<id> */
   id: string;
@@ -233,5 +235,8 @@ export type Product = {
   badge: string | null;
   unit: string | null;
   minOrder: string | null;
+  /** Picture for the card */
   image: string | null;
+  /** Everything shown on the product's own page, in order */
+  media: Media[];
 };

@@ -2,6 +2,7 @@
 import { cache } from "react";
 import type { Prisma } from "@prisma/client";
 import { imageUrl } from "./images";
+import { stillUrl, toMedia, type Media } from "./media";
 import { prisma } from "./prisma";
 import { categories, products as starters, type Product } from "./products";
 
@@ -13,20 +14,40 @@ const starterKey = (image: string) =>
 function starterProducts(): Product[] {
   return starters.map(({ id, image, ...p }) => {
     const category = categories.find((c) => c.key === p.category)!;
+    const url = imageUrl(starterKey(image));
     return {
       ...p,
       slug: id,
       categoryLabel: category.label,
       emoji: category.emoji,
       badge: p.badge ?? null,
-      image: imageUrl(starterKey(image)),
+      image: url,
+      media: [{ id, url, alt: p.name, video: false, poster: null }],
     };
   });
 }
 
 type Row = Prisma.ProductGetPayload<{ include: { category: true; image: true } }>;
 
-function toProduct(row: Row): Product {
+/** Photos and videos of each product. */
+async function loadMedia(productIds: string[]) {
+  const found = new Map<string, Media[]>();
+  try {
+    const rows = await prisma.productMedia.findMany({
+      where: { productId: { in: productIds } },
+      orderBy: { sortOrder: "asc" },
+      include: { image: true },
+    });
+    for (const row of rows)
+      found.set(row.productId, [...(found.get(row.productId) ?? []), toMedia(row.image)]);
+  } catch (err) {
+    // The products still show, with their main photo only.
+    console.error("Could not load the products' photos and videos:", err);
+  }
+  return found;
+}
+
+function toProduct(row: Row, media: Media[] = []): Product {
   return {
     slug: row.slug,
     category: row.category.slug,
@@ -39,7 +60,9 @@ function toProduct(row: Row): Product {
     badge: row.badge,
     unit: row.unit,
     minOrder: row.minOrder,
-    image: row.image ? imageUrl(row.image.key) : null,
+    image: stillUrl(row.image),
+    // Products saved before videos were possible only have a main photo
+    media: media.length ? media : row.image ? [toMedia(row.image)] : [],
   };
 }
 
@@ -51,7 +74,10 @@ export const getProducts = cache(async (): Promise<Product[]> => {
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
       include: { category: true, image: true },
     });
-    if (rows.length > 0) return rows.map(toProduct);
+    if (rows.length > 0) {
+      const media = await loadMedia(rows.map((r) => r.id));
+      return rows.map((r) => toProduct(r, media.get(r.id)));
+    }
     const seeded = await prisma.setting.findUnique({ where: { key: SEEDED } });
     return seeded ? [] : starterProducts();
   } catch (err) {

@@ -3,10 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ExternalLink, ImagePlus } from "lucide-react";
-import { ImagePicker } from "@/components/dashboard/image-picker";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import { MediaField } from "@/components/dashboard/media-field";
 import { card, errorBox, input, plainButton, primaryButton } from "@/components/dashboard/styles";
-import { IMAGE_TYPES, UploadError, uploadImage } from "@/components/dashboard/upload-image";
+import { UploadError } from "@/components/dashboard/upload-image";
+import type { Media } from "@/lib/media";
 import { saveProduct } from "../actions";
 
 type Product = {
@@ -21,7 +22,7 @@ type Product = {
   minOrder: string;
   variants: string[];
   published: boolean;
-  image: { id: string; url: string } | null;
+  media: Media[];
 };
 
 const NEW = "new";
@@ -47,7 +48,7 @@ export function ProductEditor({
     minOrder: product?.minOrder ?? "",
     variants: product?.variants.join("\n") ?? "",
   });
-  const [image, setImage] = useState(product?.image ?? null);
+  const [media, setMedia] = useState<Media[]>(product?.media ?? []);
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
@@ -79,7 +80,7 @@ export function ProductEditor({
         ...form,
         newCategory: form.categoryId === NEW ? form.newCategory : "",
         variants: form.variants.split("\n"),
-        imageId: image?.id ?? null,
+        mediaIds: media.map((m) => m.id),
         published,
       });
       if (!result.ok) return setError(result.error);
@@ -109,33 +110,11 @@ export function ProductEditor({
 
       <div className={`${card} space-y-5 p-6`}>
         <div>
-          <span className={label}>Photo</span>
-          {image && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={image.url} alt="Product" className="mb-3 aspect-[4/3] w-full max-w-xs rounded-lg object-cover" />
-          )}
-          <div className="flex flex-wrap gap-2">
-            <label className={`${plainButton} cursor-pointer focus-within:ring-2 focus-within:ring-primary-500`}>
-              <ImagePlus size={16} /> {image ? "Upload another" : "Upload photo"}
-              <input
-                type="file"
-                accept={IMAGE_TYPES}
-                className="sr-only"
-                disabled={!!busy}
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  e.target.value = "";
-                  if (file) run("Uploading the photo…", async () => setImage(await uploadImage(file)));
-                }}
-              />
-            </label>
-            <ImagePicker photosOnly disabled={!!busy} onPick={setImage} />
-            {image && (
-              <button type="button" className={plainButton} onClick={() => setImage(null)}>
-                Remove photo
-              </button>
-            )}
-          </div>
+          <span className={label}>Photos and videos</span>
+          <p className="mb-3 text-xs text-[var(--color-text-subtle)]">
+            Add as many as you like. The first photo is also the picture on the Products page.
+          </p>
+          <MediaField media={media} setMedia={setMedia} busy={busy} setBusy={setBusy} run={run} />
         </div>
 
         <div>
