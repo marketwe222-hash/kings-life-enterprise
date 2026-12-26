@@ -1,7 +1,7 @@
 "use client";
 
 // app/about/page.tsx
-// Kings Life Enterprise — About Us Page
+// Kings Life SARL — About Us Page
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -72,7 +72,7 @@ const timeline = [
   {
     year: "2015",
     title: "The Beginning",
-    desc: "Kings Life Enterprise was founded on a modest plot in Obili, Yaoundé, with a flock of 200 broiler chickens and a bold vision.",
+    desc: "Kings Life SARL was founded on a modest plot in Obili, Yaoundé, with a flock of 200 broiler chickens and a bold vision.",
   },
   {
     year: "2017",
@@ -212,7 +212,7 @@ export default function AboutPage() {
             transition={{ duration: 0.7, ease: EASE, delay: 0.2 }}
             className="text-lg md:text-xl leading-relaxed opacity-85 max-w-2xl mx-auto"
           >
-            Kings Life Enterprise is a certified organic farm based in Yaoundé,
+            Kings Life SARL is a certified organic farm based in Yaoundé,
             Cameroon — dedicated to sustainable agriculture, food security, and
             empowering local farming communities.
           </motion.p>
@@ -293,7 +293,7 @@ export default function AboutPage() {
                 style={{ color: "var(--color-primary-800)" }}
               >
                 <p>
-                  Kings Life Enterprise was born from a simple but powerful
+                  Kings Life SARL was born from a simple but powerful
                   belief: that Cameroon's soil holds the potential to feed its
                   people well — if farmed with care, knowledge, and integrity.
                 </p>

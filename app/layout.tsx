@@ -24,8 +24,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Kings Life Enterprise",
-  description: "Kings Life Enterprise Management Platform",
+  title: "Kings Life SARL",
+  description: "Kings Life SARL Management Platform",
 };
 
 export default function RootLayout({

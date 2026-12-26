@@ -13,7 +13,7 @@ export function Contact() {
           Ready to grow?
         </h2>
         <p className="text-[var(--color-text-muted)] mb-8 max-w-lg mx-auto">
-          Let&apos;s talk about how Kings Life Enterprise can help you achieve
+          Let&apos;s talk about how Kings Life SARL can help you achieve
           your next milestone.
         </p>
         <a

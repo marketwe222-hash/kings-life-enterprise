@@ -1,7 +1,7 @@
 "use client";
 
 // components/layout/navbar.tsx
-// Kings Life Enterprise - Yaoundé, Cameroon
+// Kings Life SARL - Yaoundé, Cameroon
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -147,7 +147,7 @@ export function Navbar() {
                   className="text-[10px] leading-tight tracking-wide uppercase"
                   style={{ color: "var(--color-primary-600)" }}
                 >
-                  Enterprise
+                  SARL
                 </p>
               </div>
             </Link>

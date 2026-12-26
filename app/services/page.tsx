@@ -1,7 +1,7 @@
 "use client";
 
 // app/services/page.tsx
-// Kings Life Enterprise — Services Page
+// Kings Life SARL — Services Page
 
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
@@ -405,7 +405,7 @@ export default function ServicesPage() {
             className="text-base md:text-lg leading-relaxed opacity-85 max-w-2xl mx-auto mb-10"
           >
             From poultry and plantations to nurseries and farm consultancy —
-            Kings Life Enterprise provides integrated agricultural solutions for
+            Kings Life SARL provides integrated agricultural solutions for
             families, farmers, and businesses across Cameroon.
           </motion.p>
 

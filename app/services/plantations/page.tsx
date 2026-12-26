@@ -393,7 +393,7 @@ export default function PlantationsPage() {
               Fresh Produce
             </h1>
             <p className="text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
-              Kings Life Enterprise cultivates premium crops using organic
+              Kings Life SARL cultivates premium crops using organic
               methods in the heart of Yaoundé, Cameroon.
             </p>
             <div className="flex gap-4 justify-center">
@@ -554,7 +554,7 @@ export default function PlantationsPage() {
               viewport={{ once: true }}
             >
               <h2 className="text-4xl font-bold mb-6">
-                Why Choose Kings Life Enterprise?
+                Why Choose Kings Life SARL?
               </h2>
               <div className="space-y-4">
                 {[

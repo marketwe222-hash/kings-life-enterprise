@@ -1,7 +1,7 @@
 "use client";
 
 // app/products/page.tsx
-// Kings Life Enterprise — Products Page (image cards + rich modal)
+// Kings Life SARL — Products Page (image cards + rich modal)
 
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";

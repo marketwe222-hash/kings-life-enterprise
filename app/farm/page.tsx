@@ -29,7 +29,7 @@ const milestones = [
     year: "2019",
     title: "The Beginning",
     description:
-      "Kings Life Enterprise was founded on 3 hectares of land in Obili, Yaoundé, with a single dream — to bring honest, organic food to Cameroonian families.",
+      "Kings Life SARL was founded on 3 hectares of land in Obili, Yaoundé, with a single dream — to bring honest, organic food to Cameroonian families.",
     image:
       "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80&auto=format&fit=crop",
     icon: "🌱",
@@ -797,7 +797,7 @@ export default function OurFarmPage() {
               We farm like it."
             </blockquote>
             <cite className="text-white/60 text-sm not-italic">
-              — Samuel Nkemdirim, Founder, Kings Life Enterprise
+              — Samuel Nkemdirim, Founder, Kings Life SARL
             </cite>
           </motion.div>
         </div>

@@ -48,7 +48,7 @@ export function Footer() {
             K
           </span>
           <span>
-            © {new Date().getFullYear()} Kings Life Enterprise. All rights
+            © {new Date().getFullYear()} Kings Life SARL. All rights
             reserved.
           </span>
         </div>

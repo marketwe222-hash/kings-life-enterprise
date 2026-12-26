@@ -1,7 +1,7 @@
 "use client";
 
 // app/contact/page.tsx
-// Kings Life Enterprise — Contact Page
+// Kings Life SARL — Contact Page
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
@@ -744,7 +744,7 @@ export default function ContactPage() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Kings Life Enterprise Location"
+                title="Kings Life SARL Location"
               />
               {/* Map overlay pin card */}
               <div
@@ -763,7 +763,7 @@ export default function ContactPage() {
                       className="font-extrabold text-sm"
                       style={{ color: "var(--color-primary-900)" }}
                     >
-                      Kings Life Enterprise
+                      Kings Life SARL
                     </p>
                     <p
                       className="text-xs"
@@ -816,7 +816,7 @@ export default function ContactPage() {
               },
               {
                 q: "Are your products certified organic?",
-                a: "Yes — Kings Life Enterprise is one of the few certified organic farms in Cameroon. We use zero synthetic pesticides, herbicides, or growth hormones across all divisions.",
+                a: "Yes — Kings Life SARL is one of the few certified organic farms in Cameroon. We use zero synthetic pesticides, herbicides, or growth hormones across all divisions.",
               },
               {
                 q: "Can I visit the farm directly?",

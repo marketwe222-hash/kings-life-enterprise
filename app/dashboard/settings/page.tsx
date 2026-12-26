@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Save } from "lucide-react";
 
 export default function SettingsPage() {
-  const [siteName, setSiteName] = useState("Kings Life Enterprise");
+  const [siteName, setSiteName] = useState("Kings Life SARL");
   const [siteEmail, setSiteEmail] = useState("kingslifefarms@gmail.com");
   const [saved, setSaved] = useState(false);
 

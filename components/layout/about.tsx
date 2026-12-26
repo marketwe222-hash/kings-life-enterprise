@@ -29,7 +29,7 @@ export function About() {
             <span className="gradient-text">corporate excellence</span>
           </h2>
           <p className="text-[var(--color-text-muted)] leading-relaxed mb-4">
-            Founded over a decade ago, Kings Life Enterprise has grown from a
+            Founded over a decade ago, Kings Life SARL has grown from a
             boutique advisory firm into a full-service corporate solutions
             provider — trusted by organisations across industries to deliver
             sustainable, measurable outcomes.

@@ -10,7 +10,7 @@ type Section = (typeof sections)[number];
 const defaultContent: Record<Section, { heading: string; body: string }> = {
   Hero: {
     heading: "Building businesses that last.",
-    body: "Kings Life Enterprise delivers world-class consulting...",
+    body: "Kings Life SARL delivers world-class consulting...",
   },
   Services: {
     heading: "What we do",
@@ -18,11 +18,11 @@ const defaultContent: Record<Section, { heading: string; body: string }> = {
   },
   About: {
     heading: "A legacy of corporate excellence",
-    body: "Founded over a decade ago, Kings Life Enterprise has grown...",
+    body: "Founded over a decade ago, Kings Life SARL has grown...",
   },
   Contact: {
     heading: "Ready to grow?",
-    body: "Let's talk about how Kings Life Enterprise can help you achieve your next milestone.",
+    body: "Let's talk about how Kings Life SARL can help you achieve your next milestone.",
   },
 };
 
