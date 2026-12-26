@@ -7,7 +7,6 @@ import { Gallery } from "@/components/layout/gallery";
 import { BlogPreview } from "@/components/layout/blog-preview";
 import { About } from "@/components/layout/about";
 import { Contact } from "@/components/layout/contact";
-import { Footer } from "@/components/layout/footer";
 import { getGallery } from "@/lib/gallery";
 
 // Saved copy, refreshed at once when an admin changes something
@@ -29,7 +28,6 @@ export default async function LandingPage() {
         <About />
         <Contact />
       </main>
-      <Footer />
     </div>
   );
 }

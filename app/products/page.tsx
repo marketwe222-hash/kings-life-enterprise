@@ -1,12 +1,13 @@
 "use client";
 
 // app/products/page.tsx
-// Kings Life SARL — Products Page (image cards + rich modal)
+// Kings Life SARL — Products Page. Each card opens /products/<id>.
 
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { photo } from "@/lib/images";
+import { categories, products, type Product } from "@/lib/products";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -34,604 +35,14 @@ function FadeIn({
   );
 }
 
-// ── Types ─────────────────────────────────────────────────────────
-
-type Product = {
-  id: string;
-  category: string;
-  emoji: string;
-  name: string;
-  tagline: string;
-  description: string;
-  variants: string[];
-  badge?: string;
-  unit: string;
-  minOrder: string;
-  unsplashId: string;
-};
-
-// ── Data ──────────────────────────────────────────────────────────
-
-const categories = [
-  { key: "all", label: "All Products", emoji: "🌿" },
-  { key: "poultry", label: "Poultry", emoji: "🐔" },
-  { key: "plantations", label: "Plantain & Cassava", emoji: "🌾" },
-  { key: "nurseries", label: "Seedlings", emoji: "🌱" },
-  { key: "fertilizer", label: "Fertilizer", emoji: "♻️" },
-  { key: "processed", label: "Processed Foods", emoji: "🧺" },
-  { key: "consultancy", label: "Consultancy", emoji: "📋" },
-];
-
-const products: Product[] = [
-  {
-    id: "broiler-chicken",
-    category: "poultry",
-    emoji: "🐔",
-    name: "Broiler Chickens",
-    tagline: "Farm-fresh, organically raised",
-    description:
-      "Our broilers are raised free-range on organic feed with no growth hormones or antibiotics. Available live or dressed, delivered to your door or for farm pickup.",
-    variants: ["Live Bird", "Dressed (whole)", "Cut parts"],
-    badge: "Best Seller",
-    unit: "Per bird",
-    minOrder: "5 birds",
-    unsplashId: "photo-1589922583749-6b8473a85048",
-  },
-  {
-    id: "farm-eggs",
-    category: "poultry",
-    emoji: "🥚",
-    name: "Free-Range Eggs",
-    tagline: "Rich yolk, full nutrition",
-    description:
-      "Collected daily from our free-range layers. Deep golden yolks, superior taste and nutrition — no caging, no stress, no compromise.",
-    variants: ["Tray of 30", "Crate of 360"],
-    unit: "Per tray / crate",
-    minOrder: "1 tray",
-    unsplashId: "egg-trays",
-  },
-  {
-    id: "day-old-chicks",
-    category: "poultry",
-    emoji: "🐣",
-    name: "Day-Old Chicks",
-    tagline: "Vaccinated & certified",
-    description:
-      "Healthy, vaccinated day-old chicks from high-performing parent stock. Ideal for small-scale farmers starting or expanding their poultry operations.",
-    variants: ["Broiler chicks", "Layer chicks"],
-    unit: "Per chick",
-    minOrder: "50 chicks",
-    unsplashId: "photo-1588433548732-cfaca6a7022f",
-  },
-  {
-    id: "plantain",
-    category: "plantations",
-    emoji: "🍌",
-    name: "Fresh Plantains",
-    tagline: "Sun-ripened from our plantation",
-    description:
-      "Harvested at peak ripeness from our chemical-free plantain groves. Available green (cooking) or semi-ripe. Bulk supply for households, restaurants, and traders.",
-    variants: ["Green (cooking)", "Semi-ripe", "Mixed bunch"],
-    badge: "Organic",
-    unit: "Per bunch / kg",
-    minOrder: "10 bunches",
-    unsplashId: "plantain-harvest-motorbike",
-  },
-  {
-    id: "cassava",
-    category: "plantations",
-    emoji: "🥔",
-    name: "Fresh Cassava",
-    tagline: "Starchy, versatile, farm-direct",
-    description:
-      "Premium-quality cassava tubers grown on rich Cameroonian soil. Suitable for household cooking, food processing, and industrial starch production.",
-    variants: ["Fresh tubers", "Processed chunks"],
-    unit: "Per kg / sack",
-    minOrder: "1 sack (50 kg)",
-    unsplashId: "photo-1757283961570-682154747d9c",
-  },
-  {
-    id: "plantain-suckers",
-    category: "nurseries",
-    emoji: "🌿",
-    name: "Plantain Suckers",
-    tagline: "Certified, disease-free planting material",
-    description:
-      "High-yield, disease-resistant plantain suckers from our certified nursery. Supplied with planting guidance for optimal establishment.",
-    variants: ["Sword suckers", "Water suckers", "Tissue culture"],
-    badge: "Certified",
-    unit: "Per sucker",
-    minOrder: "20 suckers",
-    unsplashId: "photo-1691755603251-4588dfb7a8f1",
-  },
-  {
-    id: "vegetable-seedlings",
-    category: "nurseries",
-    emoji: "🌱",
-    name: "Vegetable Seedlings",
-    tagline: "Healthy starts for your garden",
-    description:
-      "Robust seedlings of tomatoes, peppers, leafy greens, and more — germinated under controlled conditions for fast, healthy transplanting.",
-    variants: ["Tomato", "Pepper", "Leafy greens", "Mixed tray"],
-    unit: "Per tray / piece",
-    minOrder: "1 tray (50 seedlings)",
-    unsplashId: "vegetable-beds",
-  },
-  {
-    id: "fruit-tree-saplings",
-    category: "nurseries",
-    emoji: "🌳",
-    name: "Fruit Tree Saplings",
-    tagline: "Invest in years of harvest",
-    description:
-      "Grafted and budded avocado, citrus, mango, and pawpaw saplings. Early-bearing varieties selected for Cameroonian climate and soil conditions.",
-    variants: ["Avocado", "Citrus", "Mango", "Pawpaw"],
-    unit: "Per sapling",
-    minOrder: "5 saplings",
-    unsplashId: "checking-nursery-seedlings",
-  },
-  {
-    id: "organic-compost",
-    category: "fertilizer",
-    emoji: "♻️",
-    name: "Organic Compost",
-    tagline: "Nature's best soil builder",
-    description:
-      "Rich, fully matured compost produced from our farm's organic waste. Improves soil structure, water retention, and microbial activity — zero chemicals.",
-    variants: ["5 kg bag", "25 kg sack", "Bulk (per ton)"],
-    badge: "Eco-Friendly",
-    unit: "Per bag / sack",
-    minOrder: "1 sack (25 kg)",
-    unsplashId: "photo-1584747420644-5c767eebcbe6",
-  },
-  {
-    id: "poultry-manure",
-    category: "fertilizer",
-    emoji: "🌾",
-    name: "Processed Poultry Manure",
-    tagline: "High-nitrogen organic fertilizer",
-    description:
-      "Dried, processed poultry manure — a natural, high-nitrogen fertilizer ideal for vegetable gardens, plantations, and smallholder farms.",
-    variants: ["Dried granules", "Composted blend"],
-    unit: "Per sack (50 kg)",
-    minOrder: "2 sacks",
-    unsplashId: "photo-1784285142743-71b20648d416",
-  },
-  {
-    id: "smoked-chicken",
-    category: "processed",
-    emoji: "🍗",
-    name: "Smoked Chicken",
-    tagline: "Traditional smoking, premium taste",
-    description:
-      "Our whole broilers smoked using traditional wood-smoking methods. Long shelf life, intense flavour — perfect for households and catering businesses.",
-    variants: ["Whole bird", "Half bird", "Pieces"],
-    unit: "Per bird / kg",
-    minOrder: "3 birds",
-    unsplashId: "photo-1630564510761-a560db92a09b",
-  },
-  {
-    id: "cassava-flour",
-    category: "processed",
-    emoji: "🧺",
-    name: "Cassava Flour",
-    tagline: "Stone-ground, naturally gluten-free",
-    description:
-      "Fine-milled cassava flour processed on-farm for freshness. Ideal for baking, fufu, and local recipes. Gluten-free and naturally nutritious.",
-    variants: ["1 kg pack", "5 kg bag", "25 kg sack"],
-    badge: "New",
-    unit: "Per pack / bag",
-    minOrder: "5 × 1 kg packs",
-    unsplashId: "photo-1630926732882-880981e40fe0",
-  },
-  {
-    id: "starter-consult",
-    category: "consultancy",
-    emoji: "📋",
-    name: "Starter Farm Plan",
-    tagline: "For new farmers getting started",
-    description:
-      "A full-day on-site visit + written farm plan covering layout, crop/livestock selection, budget, and first-season roadmap. Ideal for anyone starting a farm from scratch.",
-    variants: ["On-site visit", "Remote (video call)"],
-    unit: "Per engagement",
-    minOrder: "1 session",
-    unsplashId: "preparing-new-land",
-  },
-  {
-    id: "growth-consult",
-    category: "consultancy",
-    emoji: "📈",
-    name: "Farm Growth Package",
-    tagline: "Scale your existing operation",
-    description:
-      "3-month advisory retainer with monthly farm visits, performance reporting, market linkages, and access to our farmer network. Best for farms ready to scale.",
-    variants: ["Monthly retainer", "Quarterly package"],
-    badge: "Popular",
-    unit: "Per month / quarter",
-    minOrder: "1 month",
-    unsplashId: "field-survey",
-  },
-];
-
-function unsplashUrl(id: string, w = 800) {
-  return photo(id, w);
-}
-
-// ── Inquiry Modal ─────────────────────────────────────────────────
-
-function InquiryModal({
-  product,
-  onClose,
-}: {
-  product: Product;
-  onClose: () => void;
-}) {
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    variant: product.variants[0],
-    quantity: "",
-    message: "",
-  });
-  const [sent, setSent] = useState(false);
-
-  const field = (
-    label: string,
-    key: keyof typeof form,
-    placeholder: string,
-    type = "text",
-    span2 = false,
-  ) => (
-    <div className={span2 ? "sm:col-span-2" : ""}>
-      <label
-        className="text-xs font-semibold block mb-1.5"
-        style={{ color: "var(--color-primary-800)" }}
-      >
-        {label}
-      </label>
-      <input
-        type={type}
-        value={form[key]}
-        onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-        placeholder={placeholder}
-        className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
-        style={{
-          border: "1.5px solid var(--color-primary-200)",
-          color: "var(--color-primary-900)",
-          background: "#fff",
-        }}
-        onFocus={(e) =>
-          (e.currentTarget.style.borderColor = "var(--color-primary-500)")
-        }
-        onBlur={(e) =>
-          (e.currentTarget.style.borderColor = "var(--color-primary-200)")
-        }
-      />
-    </div>
-  );
-
-  return (
-    <motion.div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
-      {/* Backdrop */}
-      <motion.div
-        className="absolute inset-0"
-        style={{ background: "rgba(7,29,14,0.7)", backdropFilter: "blur(8px)" }}
-        onClick={onClose}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-      />
-
-      {/* Sheet */}
-      <motion.div
-        className="relative bg-white w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl shadow-2xl overflow-hidden max-h-[96vh] flex flex-col"
-        initial={{ y: 80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 80, opacity: 0 }}
-        transition={{ duration: 0.4, ease: EASE }}
-      >
-        {/* Image header */}
-        <div className="relative h-60 sm:h-72 flex-shrink-0 overflow-hidden">
-          <img
-            src={unsplashUrl(product.unsplashId, 1200)}
-            alt={product.name}
-            className="w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(7,29,14,0.95) 0%, rgba(7,29,14,0.5) 50%, rgba(0,0,0,0.1) 100%)",
-            }}
-          />
-
-          {/* Close btn */}
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-white text-lg font-bold transition-colors hover:bg-white/20"
-            style={{
-              background: "rgba(0,0,0,0.4)",
-              backdropFilter: "blur(6px)",
-            }}
-          >
-            ✕
-          </button>
-
-          {/* Badge */}
-          {product.badge && (
-            <div className="absolute top-4 left-4">
-              <span
-                className="text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full text-white"
-                style={{ background: "var(--gradient-primary)" }}
-              >
-                {product.badge}
-              </span>
-            </div>
-          )}
-
-          {/* Title on image */}
-          <div className="absolute bottom-0 left-0 right-0 p-6">
-            <p
-              className="text-xs font-bold uppercase tracking-widest mb-1"
-              style={{ color: "var(--color-primary-300)" }}
-            >
-              {categories.find((c) => c.key === product.category)?.emoji}{" "}
-              {categories.find((c) => c.key === product.category)?.label}
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-              {product.name}
-            </h2>
-            <p className="text-sm text-white/65 mt-1 italic">
-              {product.tagline}
-            </p>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className="overflow-y-auto flex-1">
-          {sent ? (
-            <div className="p-10 text-center">
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className="text-6xl mb-4"
-              >
-                ✅
-              </motion.div>
-              <h4
-                className="font-extrabold text-xl mb-2"
-                style={{ color: "var(--color-primary-900)" }}
-              >
-                Inquiry Sent!
-              </h4>
-              <p
-                className="text-sm mb-6"
-                style={{ color: "var(--color-primary-700)" }}
-              >
-                Our team will contact you within 24 hours at your provided
-                number or email.
-              </p>
-              <button
-                onClick={onClose}
-                className="rounded-2xl px-8 py-3 text-sm font-bold text-white"
-                style={{ background: "var(--gradient-primary)" }}
-              >
-                Done
-              </button>
-            </div>
-          ) : (
-            <div className="p-6 sm:p-8">
-              {/* Description */}
-              <p
-                className="text-sm leading-relaxed mb-4"
-                style={{ color: "var(--color-primary-700)" }}
-              >
-                {product.description}
-              </p>
-
-              {/* Variants */}
-              <div className="flex flex-wrap gap-2 mb-5">
-                {product.variants.map((v) => (
-                  <span
-                    key={v}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-full"
-                    style={{
-                      background: "var(--color-primary-50)",
-                      color: "var(--color-primary-700)",
-                      border: "1px solid var(--color-primary-100)",
-                    }}
-                  >
-                    {v}
-                  </span>
-                ))}
-              </div>
-
-              {/* Meta pills */}
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                {[
-                  { label: "Min. Order", value: product.minOrder },
-                  { label: "Pricing Unit", value: product.unit },
-                ].map((m) => (
-                  <div
-                    key={m.label}
-                    className="rounded-2xl p-4 text-center"
-                    style={{ background: "var(--color-primary-50)" }}
-                  >
-                    <p
-                      className="text-[10px] uppercase tracking-widest font-bold mb-1"
-                      style={{ color: "var(--color-primary-500)" }}
-                    >
-                      {m.label}
-                    </p>
-                    <p
-                      className="font-extrabold text-sm"
-                      style={{ color: "var(--color-primary-900)" }}
-                    >
-                      {m.value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Divider */}
-              <div className="flex items-center gap-3 mb-5">
-                <div
-                  className="flex-1 h-px"
-                  style={{ background: "var(--color-primary-100)" }}
-                />
-                <p
-                  className="text-xs font-bold uppercase tracking-widest"
-                  style={{ color: "var(--color-primary-400)" }}
-                >
-                  Place Your Inquiry
-                </p>
-                <div
-                  className="flex-1 h-px"
-                  style={{ background: "var(--color-primary-100)" }}
-                />
-              </div>
-
-              {/* Form */}
-              <div className="grid sm:grid-cols-2 gap-4">
-                {field("Full Name *", "name", "e.g. Marie Bello")}
-                {field("Phone Number *", "phone", "+237 6XX XXX XXX", "tel")}
-                {field(
-                  "Email (optional)",
-                  "email",
-                  "you@example.com",
-                  "email",
-                  true,
-                )}
-
-                {/* Variant select */}
-                <div>
-                  <label
-                    className="text-xs font-semibold block mb-1.5"
-                    style={{ color: "var(--color-primary-800)" }}
-                  >
-                    Product Variant
-                  </label>
-                  <select
-                    value={form.variant}
-                    onChange={(e) =>
-                      setForm({ ...form, variant: e.target.value })
-                    }
-                    className="w-full rounded-xl px-4 py-2.5 text-sm outline-none"
-                    style={{
-                      border: "1.5px solid var(--color-primary-200)",
-                      color: "var(--color-primary-900)",
-                      background: "#fff",
-                    }}
-                    onFocus={(e) =>
-                      (e.currentTarget.style.borderColor =
-                        "var(--color-primary-500)")
-                    }
-                    onBlur={(e) =>
-                      (e.currentTarget.style.borderColor =
-                        "var(--color-primary-200)")
-                    }
-                  >
-                    {product.variants.map((v) => (
-                      <option key={v} value={v}>
-                        {v}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {field("Quantity", "quantity", `Min: ${product.minOrder}`)}
-
-                {/* Textarea */}
-                <div className="sm:col-span-2">
-                  <label
-                    className="text-xs font-semibold block mb-1.5"
-                    style={{ color: "var(--color-primary-800)" }}
-                  >
-                    Additional Notes
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={form.message}
-                    onChange={(e) =>
-                      setForm({ ...form, message: e.target.value })
-                    }
-                    placeholder="Delivery address, pickup date, special requests..."
-                    className="w-full rounded-xl px-4 py-2.5 text-sm outline-none resize-none"
-                    style={{
-                      border: "1.5px solid var(--color-primary-200)",
-                      color: "var(--color-primary-900)",
-                      background: "#fff",
-                    }}
-                    onFocus={(e) =>
-                      (e.currentTarget.style.borderColor =
-                        "var(--color-primary-500)")
-                    }
-                    onBlur={(e) =>
-                      (e.currentTarget.style.borderColor =
-                        "var(--color-primary-200)")
-                    }
-                  />
-                </div>
-              </div>
-
-              <motion.button
-                whileHover={{ scale: 1.02, y: -1 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={handleSubmit}
-                disabled={!form.name || !form.phone}
-                className="w-full rounded-2xl py-3.5 text-sm font-bold text-white mt-5 disabled:opacity-40 flex items-center justify-center gap-2"
-                style={{ background: "var(--gradient-primary)" }}
-              >
-                Send Inquiry
-                <svg
-                  width="14"
-                  height="14"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </motion.button>
-
-              <p
-                className="text-xs text-center mt-3"
-                style={{ color: "var(--color-primary-500)" }}
-              >
-                Or call us:{" "}
-                <a href="tel:+237652220880" className="font-bold underline">
-                  +237 652 220 880
-                </a>
-              </p>
-            </div>
-          )}
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-
-  function handleSubmit() {
-    setSent(true);
-  }
-}
-
 // ── Product Card ──────────────────────────────────────────────────
 
 function ProductCard({
   product,
   delay,
-  onOpen,
 }: {
   product: Product;
   delay: number;
-  onOpen: (p: Product) => void;
 }) {
   const [hovered, setHovered] = useState(false);
 
@@ -640,7 +51,6 @@ function ProductCard({
       <motion.div
         onHoverStart={() => setHovered(true)}
         onHoverEnd={() => setHovered(false)}
-        onClick={() => onOpen(product)}
         whileHover={{ y: -6 }}
         whileTap={{ scale: 0.98 }}
         transition={{ duration: 0.28, ease: EASE }}
@@ -652,10 +62,13 @@ function ProductCard({
           transition: "box-shadow 0.3s ease",
         }}
       >
-        <div className="relative h-64 overflow-hidden">
+        <Link
+          href={`/products/${product.id}`}
+          className="relative block h-64 overflow-hidden"
+        >
           {/* Image */}
           <motion.img
-            src={unsplashUrl(product.unsplashId)}
+            src={photo(product.image, 900)}
             alt={product.name}
             className="w-full h-full object-cover"
             animate={{ scale: hovered ? 1.08 : 1 }}
@@ -739,7 +152,7 @@ function ProductCard({
                 className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl text-white"
                 style={{ background: "var(--gradient-primary)" }}
               >
-                Inquire / Order
+                View details
                 <svg
                   width="12"
                   height="12"
@@ -753,7 +166,7 @@ function ProductCard({
               </span>
             </motion.div>
           </div>
-        </div>
+        </Link>
       </motion.div>
     </FadeIn>
   );
@@ -763,7 +176,6 @@ function ProductCard({
 
 export default function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [search, setSearch] = useState("");
 
   const filtered = products.filter((p) => {
@@ -915,7 +327,6 @@ export default function ProductsPage() {
                 key={product.id}
                 product={product}
                 delay={i * 0.04}
-                onOpen={setActiveProduct}
               />
             ))}
           </div>
@@ -980,16 +391,6 @@ export default function ProductsPage() {
           </div>
         </FadeIn>
       </section>
-
-      {/* ── Modal ── */}
-      <AnimatePresence>
-        {activeProduct && (
-          <InquiryModal
-            product={activeProduct}
-            onClose={() => setActiveProduct(null)}
-          />
-        )}
-      </AnimatePresence>
     </main>
   );
 }

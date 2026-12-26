@@ -48,7 +48,9 @@ export function BookingPopup() {
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const opened = useRef(false);
 
-  const isPublicPage = !/^\/(dashboard|auth)(\/|$)/.test(pathname);
+  // Not in the dashboard, and not on a product's own page, where the
+  // visitor is busy ordering.
+  const isPublicPage = !/^\/(dashboard|auth|products\/.+)(\/|$)/.test(pathname);
 
   useEffect(() => {
     if (!isPublicPage || view !== "closed") return;

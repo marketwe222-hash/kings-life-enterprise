@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { Footer } from "@/components/layout/footer";
 import { getPost } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
@@ -61,7 +60,6 @@ export default async function PostPage({ params }: Props) {
           </div>
         </article>
       </main>
-      <Footer />
     </div>
   );
 }

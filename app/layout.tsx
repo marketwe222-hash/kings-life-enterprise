@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Playfair_Display, Inter } from "next/font/google";
 import { Providers } from "@/contexts/providers";
 import "../app/globals.css";
 import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
 import { BookingPopup } from "@/components/booking/booking-popup";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -44,6 +45,7 @@ export default function RootLayout({
           <Navbar />
 
           {children}
+          <Footer />
           <BookingPopup />
         </Providers>
       </body>

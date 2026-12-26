@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/layout/footer";
 import { PostCard } from "@/components/layout/post-card";
 import { getPosts } from "@/lib/posts";
 
@@ -36,7 +35,6 @@ export default async function BlogPage() {
           )}
         </div>
       </main>
-      <Footer />
     </div>
   );
 }
