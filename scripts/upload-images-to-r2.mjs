@@ -35,7 +35,7 @@ const TYPES = {
 async function findImages() {
   const ids = new Set();
   const localFiles = new Set();
-  for (const dir of ["app", "components"]) {
+  for (const dir of ["app", "components", "lib"]) {
     const files = await readdir(path.join(ROOT, dir), {
       recursive: true,
       withFileTypes: true,
@@ -44,7 +44,7 @@ async function findImages() {
       if (!f.isFile() || !/\.tsx?$/.test(f.name)) continue;
       const text = await readFile(path.join(f.parentPath ?? f.path, f.name), "utf8");
       for (const [id] of text.matchAll(/photo-\d+-[0-9a-f]+/g)) ids.add(id);
-      for (const [, name] of text.matchAll(/localImage\("([^"]+)"\)/g)) localFiles.add(name);
+      for (const [, name] of text.matchAll(/(?:localImage\("|"images\/)([\w-]+\.\w+)"/g)) localFiles.add(name);
     }
   }
   return { ids: [...ids].sort(), localFiles: [...localFiles].sort() };

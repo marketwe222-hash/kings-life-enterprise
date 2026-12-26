@@ -23,7 +23,7 @@ export default async function ImagesPage({
     skip: (page - 1) * PER_PAGE,
     take: PER_PAGE,
     include: {
-      _count: { select: { products: true, galleryItems: true, posts: true, postMedia: true } },
+      _count: { select: { products: true, galleryItems: true, posts: true, postMedia: true, heroSlides: true, pageBanners: true } },
     },
   });
 
@@ -45,6 +45,7 @@ export default async function ImagesPage({
             .join(" · "),
           usedIn: [
             !i.key.startsWith("uploads/") && "Website pages",
+            i._count.heroSlides + i._count.pageBanners > 0 && "Banners",
             i._count.galleryItems && "Gallery",
             i._count.posts + i._count.postMedia > 0 && "Blog",
             i._count.products && "Products",

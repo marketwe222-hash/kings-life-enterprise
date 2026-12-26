@@ -33,6 +33,8 @@ export async function deleteImage(id: string): Promise<boolean> {
       galleryItems: { none: {} },
       posts: { none: {} },
       postMedia: { none: {} },
+      heroSlides: { none: {} },
+      pageBanners: { none: {} },
     },
   });
   if (count === 0) return false;

@@ -14,7 +14,7 @@ const WIDTHS = [600, 900, 1920];
  * A photo on a page. `id` is either
  *  - one of the farm's own photos: photo("palm-nursery-rows"), added to R2 by
  *    "npm run images:import" from new-images/site/
- *  - or a stock photo: photo("photo-1500382017468-9049fed747ef", 900)
+ *  - or a stock photo: photo("photo-1548550023-2bdb3c5beed7", 900)
  */
 export function photo(id: string, width = 900): string {
   if (!id.startsWith("photo-")) return `${R2_URL}/site/${id}.webp`;
@@ -25,7 +25,7 @@ export function photo(id: string, width = 900): string {
   return `${R2_URL}/photos/${id}-${size}.webp`;
 }
 
-/** A file from public/images, e.g. localImage("plantation.png") */
+/** A file from public/images, e.g. localImage("plantation.webp") */
 export function localImage(file: string): string {
   return R2_URL ? `${R2_URL}/images/${file}` : `/images/${file}`;
 }

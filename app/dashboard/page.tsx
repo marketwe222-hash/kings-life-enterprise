@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarDays, Images, Newspaper, ShoppingBasket } from "lucide-react";
+import { CalendarDays, Images, Newspaper, PanelTop, ShoppingBasket } from "lucide-react";
 import { card } from "@/components/dashboard/styles";
 import { getAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/prisma";
@@ -11,6 +11,12 @@ export default async function DashboardPage() {
   const newBookings = await prisma.booking.count({ where: { status: "NEW" } });
 
   const tasks = [
+    {
+      href: "/dashboard/banners",
+      icon: PanelTop,
+      title: "Change the banners",
+      text: "The big photos and titles at the top of the homepage and other pages.",
+    },
     {
       href: "/dashboard/gallery",
       icon: Images,

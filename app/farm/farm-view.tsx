@@ -187,7 +187,7 @@ const stats = [
 ];
 
 // ── Parallax Hero ──────────────────────────────────────────────────────
-function ParallaxHero() {
+function ParallaxHero({ banner }: { banner: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -200,7 +200,7 @@ function ParallaxHero() {
     <section ref={ref} className="relative h-screen overflow-hidden">
       <motion.div className="absolute inset-0" style={{ y }}>
         <img
-          src={photo("oil-palms")}
+          src={banner}
           alt="Kings Life Farm"
           className="w-full h-full object-cover scale-110"
         />
@@ -434,11 +434,17 @@ function ZoneCard({ zone, index }: { zone: (typeof zones)[0]; index: number }) {
   );
 }
 
-export function FarmView({ photos }: { photos: GalleryPhoto[] }) {
+export function FarmView({
+  banner,
+  photos,
+}: {
+  banner: string;
+  photos: GalleryPhoto[];
+}) {
   return (
     <div className="min-h-screen bg-white">
       {/* ── Parallax Hero ─────────────────────────────────────────── */}
-      <ParallaxHero />
+      <ParallaxHero banner={banner} />
 
       {/* ── Stats ribbon ──────────────────────────────────────────── */}
       <section

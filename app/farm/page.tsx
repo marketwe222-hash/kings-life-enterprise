@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getBanner } from "@/lib/banners";
 import { getGallery } from "@/lib/gallery";
 import { FarmView } from "./farm-view";
 
@@ -7,9 +8,10 @@ export const metadata: Metadata = {
   description: "The story, the land and the people of Kings Life SARL in Yaoundé, Cameroon.",
 };
 
-// Saved copy, refreshed at once when an admin changes the gallery
+// Saved copy, refreshed at once when an admin changes a photo
 export const revalidate = 300;
 
 export default async function FarmPage() {
-  return <FarmView photos={await getGallery()} />;
+  const [banner, photos] = await Promise.all([getBanner("farm"), getGallery()]);
+  return <FarmView banner={banner} photos={photos} />;
 }

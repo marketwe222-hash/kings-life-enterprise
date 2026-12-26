@@ -82,6 +82,8 @@ model Image {
   galleryItems GalleryItem[]
   posts        Post[]
   postMedia    PostMedia[]
+  heroSlides   HeroSlide[]
+  pageBanners  PageBanner[]
 }
 
 // ─── Products ───────────────────────────────────────────────────────
@@ -179,6 +181,31 @@ enum InquiryStatus {
   READ
   REPLIED
   ARCHIVED
+}
+
+// ─── Banners ────────────────────────────────────────────────────────
+
+/// One slide of the big homepage banner
+model HeroSlide {
+  id        String   @id @default(cuid())
+  title     String
+  text      String   @default("")
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  imageId   String
+  image     Image    @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+
+  @@index([imageId])
+}
+
+/// The photo at the top of a page: "farm", "poultry", "plantations", "nurseries"
+model PageBanner {
+  page    String @id
+  imageId String
+  image   Image  @relation(fields: [imageId], references: [id], onDelete: Restrict)
+
+  @@index([imageId])
 }
 
 // ─── Editable site content ──────────────────────────────────────────

@@ -4,56 +4,32 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Leaf, ChevronLeft, ChevronRight } from "lucide-react";
-import { localImage, photo } from "@/lib/images";
+import type { Slide } from "@/lib/banners";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
-const slides = [
-  {
-    image:
-      photo("palm-nursery-rows", 1920),
-    title: "Modern Agriculture Solutions",
-    description:
-      "Innovative farming techniques for sustainable growth and maximum yield",
-    gradient: "from-green-950/90 via-green-900/70 to-green-800/40",
-  },
-  {
-    image: localImage("poultry.webp"),
-    title: "Professional Poultry Farming",
-    description:
-      "Expert consultation for profitable and sustainable poultry operations",
-    gradient: "from-emerald-950/90 via-emerald-900/70 to-emerald-800/40",
-  },
-  {
-    image: localImage("plantation.webp"),
-    title: "Oil & Plantation Management",
-    description:
-      "Maximize productivity with professional plantation consulting services",
-    gradient: "from-teal-950/90 via-teal-900/70 to-teal-800/40",
-  },
-  {
-    image:
-      photo("palm-plantation-view", 1920),
-    title: "Sustainable Farming Practices",
-    description: "Eco-friendly solutions for long-term agricultural success",
-    gradient: "from-lime-950/90 via-lime-900/70 to-lime-800/40",
-  },
+// Colour over the photo, so the white text stays readable
+const GRADIENTS = [
+  "from-green-950/90 via-green-900/70 to-green-800/40",
+  "from-emerald-950/90 via-emerald-900/70 to-emerald-800/40",
+  "from-teal-950/90 via-teal-900/70 to-teal-800/40",
+  "from-lime-950/90 via-lime-900/70 to-lime-800/40",
 ];
 
-export function Hero() {
+export function Hero({ slides }: { slides: Slide[] }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   // Auto-advance slides
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isAutoPlaying || slides.length < 2) return;
 
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, slides.length]);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -69,6 +45,8 @@ export function Hero() {
     setCurrentSlide(index);
     setIsAutoPlaying(false);
   };
+
+  const slide = slides[currentSlide % slides.length];
 
   return (
     <section className="relative w-full h-[600px] md:h-[700px] lg:h-[800px] overflow-hidden">
@@ -87,14 +65,14 @@ export function Hero() {
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
             transition={{ duration: 7, ease: "linear" }}
-            src={slides[currentSlide].image}
-            alt={slides[currentSlide].title}
+            src={slide.image}
+            alt={slide.title}
             className="w-full h-full object-cover"
           />
 
           {/* Gradient overlay */}
           <div
-            className={`absolute inset-0 bg-gradient-to-r ${slides[currentSlide].gradient}`}
+            className={`absolute inset-0 bg-gradient-to-r ${GRADIENTS[currentSlide % GRADIENTS.length]}`}
           />
         </motion.div>
       </AnimatePresence>
@@ -132,7 +110,7 @@ export function Hero() {
                   transition={{ duration: 0.6, delay: 0.3 }}
                   className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-white drop-shadow-2xl"
                 >
-                  {slides[currentSlide].title}
+                  {slide.title}
                 </motion.h1>
 
                 {/* Description */}
@@ -142,7 +120,7 @@ export function Hero() {
                   transition={{ duration: 0.6, delay: 0.4 }}
                   className="text-lg md:text-xl text-white/90 max-w-2xl drop-shadow-lg"
                 >
-                  {slides[currentSlide].description}
+                  {slide.text}
                 </motion.p>
 
                 {/* CTAs */}
@@ -180,6 +158,8 @@ export function Hero() {
         </div>
       </div>
 
+      {slides.length > 1 && (
+        <>
       {/* Navigation buttons */}
       <button
         onClick={prevSlide}
@@ -223,6 +203,8 @@ export function Hero() {
           className="h-full bg-white"
         />
       </div>
+        </>
+      )}
 
       {/* Scroll indicator */}
       <motion.div
