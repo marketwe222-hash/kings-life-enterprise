@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { getAdmin } from "@/lib/admin";
 import { imageUrl } from "@/lib/images";
+import { toMedia } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { isR2Ready, putObject } from "@/lib/r2";
 
@@ -26,15 +27,17 @@ const PAGE = 30;
 /** The image library, newest first, for the "Choose from library" window. */
 export async function GET(request: Request) {
   if (!(await getAdmin())) return fail("Please sign in as an admin.", 401);
-  const cursor = new URL(request.url).searchParams.get("after");
+  const query = new URL(request.url).searchParams;
+  const cursor = query.get("after");
   const rows = await prisma.image.findMany({
+    where: query.has("photos")
+      ? { contentType: { startsWith: "image/" } }
+      : undefined,
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     take: PAGE + 1,
     ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
   });
-  const images = rows
-    .slice(0, PAGE)
-    .map((i) => ({ id: i.id, url: imageUrl(i.key), alt: i.alt }));
+  const images = rows.slice(0, PAGE).map(toMedia);
   return Response.json({
     images,
     next: rows.length > PAGE ? images[PAGE - 1].id : null,
@@ -52,8 +55,11 @@ export async function POST(request: Request) {
     return fail("The image is too large (4 MB at most).", 413);
 
   let file: FormDataEntryValue | null = null;
+  let isPoster = false;
   try {
-    file = (await request.formData()).get("file");
+    const form = await request.formData();
+    file = form.get("file");
+    isPoster = form.has("poster");
   } catch {
     // handled below
   }
@@ -65,15 +71,18 @@ export async function POST(request: Request) {
   const kind = detectType(body);
   if (!kind) return fail("Please use a JPG, PNG or WebP image.", 415);
 
-  const key = `uploads/${randomUUID()}.${kind.ext}`;
+  const key = `uploads/${isPoster ? "posters/" : ""}${randomUUID()}.${kind.ext}`;
   try {
     await putObject(key, body, kind.type);
   } catch (err) {
     console.error("R2 upload failed:", err);
     return fail("Cloudflare R2 refused the image. Check the R2 values in .env.", 502);
   }
+  // The still of a video belongs to that video, not to the library.
+  if (isPoster) return Response.json({ id: key, url: imageUrl(key) });
+
   const image = await prisma.image.create({
     data: { key, contentType: kind.type, size: body.length },
   });
-  return Response.json({ id: image.id, url: imageUrl(key) });
+  return Response.json(toMedia(image));
 }

@@ -1,3 +1,5 @@
+import type { Media } from "@/lib/media";
+
 // Shrinks a photo in the browser, then sends it to the server, which stores
 // it in Cloudflare R2. A 10 MB phone photo becomes a few hundred KB.
 /** An upload problem with a message that is safe and useful to show. */
@@ -34,7 +36,7 @@ async function shrink(file: File): Promise<Blob> {
   return blob;
 }
 
-export async function uploadImage(file: File): Promise<{ id: string; url: string }> {
+export async function uploadImage(file: File): Promise<Media> {
   const body = new FormData();
   body.append("file", await shrink(file), "photo");
   const res = await fetch("/api/admin/images", { method: "POST", body });

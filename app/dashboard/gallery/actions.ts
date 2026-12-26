@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 
 function refresh() {
   revalidatePath("/");
+  revalidatePath("/farm");
   revalidatePath("/dashboard/gallery");
   revalidatePath("/dashboard/images");
 }

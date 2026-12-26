@@ -1,81 +1,71 @@
-"use client";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { CalendarDays, Images, Newspaper, ShoppingBasket } from "lucide-react";
+import { card } from "@/components/dashboard/styles";
+import { getAdmin } from "@/lib/admin";
+import { prisma } from "@/lib/prisma";
 
-// app/dashboard/page.tsx
-import { useAuth } from "@/contexts/auth-context";
-import { Users, Activity, CheckCircle, TrendingUp } from "lucide-react";
+export default async function DashboardPage() {
+  const admin = await getAdmin();
+  if (!admin) redirect("/auth/login");
+  const newBookings = await prisma.booking.count({ where: { status: "NEW" } });
 
-const stats = [
-  {
-    label: "Total Users",
-    value: "—",
-    icon: Users,
-    color: "text-primary-600",
-    bg: "bg-primary-50 dark:bg-primary-950",
-  },
-  {
-    label: "Active Sessions",
-    value: "—",
-    icon: Activity,
-    color: "text-secondary-700",
-    bg: "bg-secondary-50 dark:bg-secondary-950",
-  },
-  {
-    label: "System Status",
-    value: "OK",
-    icon: CheckCircle,
-    color: "text-primary-600",
-    bg: "bg-primary-50 dark:bg-primary-950",
-  },
-  {
-    label: "Growth This Month",
-    value: "—",
-    icon: TrendingUp,
-    color: "text-secondary-700",
-    bg: "bg-secondary-50 dark:bg-secondary-950",
-  },
-];
-
-export default function DashboardPage() {
-  const { user } = useAuth();
+  const tasks = [
+    {
+      href: "/dashboard/gallery",
+      icon: Images,
+      title: "Change the gallery",
+      text: "Add, swap or remove photos and videos on the homepage and Our Farm.",
+    },
+    {
+      href: "/dashboard/products",
+      icon: ShoppingBasket,
+      title: "Manage products",
+      text: "Add products, change their photos and descriptions, or hide them.",
+    },
+    {
+      href: "/dashboard/posts/new",
+      icon: Newspaper,
+      title: "Write a blog post",
+      text: "Share news with text, photos or videos.",
+    },
+    {
+      href: "/dashboard/bookings",
+      icon: CalendarDays,
+      title: newBookings
+        ? `${newBookings} new ${newBookings === 1 ? "booking" : "bookings"}`
+        : "Bookings",
+      text: newBookings
+        ? "Customers are waiting for your call."
+        : "No new requests from the booking form.",
+    },
+  ];
 
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-semibold text-[var(--color-text)]">
-          Welcome back, {user?.name?.split(" ")[0]} 👋
+          Welcome back{admin.name ? `, ${admin.name.split(" ")[0]}` : ""}
         </h1>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          Here&apos;s what&apos;s happening in Kings Life today.
+          What would you like to do?
         </p>
       </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {stats.map(({ label, value, icon: Icon, color, bg }) => (
-          <div
-            key={label}
-            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-sm flex items-start gap-4"
-          >
-            <div className={`${bg} ${color} rounded-lg p-2.5 flex-shrink-0`}>
-              <Icon size={18} />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-[var(--color-text-subtle)] uppercase tracking-wide">
-                {label}
-              </p>
-              <p className={`mt-0.5 text-2xl font-bold ${color}`}>{value}</p>
-            </div>
-          </div>
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {tasks.map(({ href, icon: Icon, title, text }) => (
+          <li key={href}>
+            <Link href={href} className={`${card} flex h-full items-start gap-4 p-5 transition-shadow hover:shadow-md`}>
+              <span className="rounded-lg bg-primary-50 p-3 text-primary-600 dark:bg-primary-950">
+                <Icon size={22} />
+              </span>
+              <span>
+                <span className="block font-semibold text-[var(--color-text)]">{title}</span>
+                <span className="mt-1 block text-sm text-[var(--color-text-muted)]">{text}</span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
-
-      <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-        <h2 className="text-sm font-semibold text-[var(--color-text)] mb-4">
-          Recent Activity
-        </h2>
-        <p className="text-sm text-[var(--color-text-muted)]">
-          No recent activity yet.
-        </p>
-      </div>
+      </ul>
     </div>
   );
 }

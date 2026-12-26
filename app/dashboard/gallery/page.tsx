@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/admin";
 import { seedGallery } from "@/lib/gallery";
-import { imageUrl } from "@/lib/images";
+import { toMedia } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { GalleryManager } from "./gallery-manager";
 
@@ -15,8 +15,8 @@ export default async function GalleryPage() {
   return (
     <GalleryManager
       photos={items.map((i) => ({
+        ...toMedia(i.image),
         id: i.id,
-        src: imageUrl(i.image.key),
         caption: i.caption,
         published: i.published,
       }))}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { plainButton } from "@/components/dashboard/styles";
 import { getAdmin } from "@/lib/admin";
-import { imageUrl } from "@/lib/images";
+import { toMedia } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { ImageLibrary } from "./image-library";
 
@@ -23,7 +23,7 @@ export default async function ImagesPage({
     skip: (page - 1) * PER_PAGE,
     take: PER_PAGE,
     include: {
-      _count: { select: { products: true, galleryItems: true, posts: true } },
+      _count: { select: { products: true, galleryItems: true, posts: true, postMedia: true } },
     },
   });
 
@@ -32,19 +32,21 @@ export default async function ImagesPage({
       <ImageLibrary
         total={total}
         images={images.map((i) => ({
-          id: i.id,
-          url: imageUrl(i.key),
-          alt: i.alt,
+          ...toMedia(i),
           info: [
             i.width && i.height ? `${i.width} × ${i.height}` : "",
-            i.size ? `${Math.max(1, Math.round(i.size / 1024))} KB` : "",
+            i.size > 1_048_576
+              ? `${(i.size / 1_048_576).toFixed(1)} MB`
+              : i.size
+                ? `${Math.max(1, Math.round(i.size / 1024))} KB`
+                : "",
           ]
             .filter(Boolean)
             .join(" · "),
           usedIn: [
             !i.key.startsWith("uploads/") && "Website pages",
             i._count.galleryItems && "Gallery",
-            i._count.posts && "Blog",
+            i._count.posts + i._count.postMedia > 0 && "Blog",
             i._count.products && "Products",
           ].filter((x): x is string => Boolean(x)),
         }))}

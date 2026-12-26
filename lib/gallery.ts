@@ -1,8 +1,9 @@
 // lib/gallery.ts — server only.
 import { imageUrl } from "./images";
+import { toMedia, type Media } from "./media";
 import { prisma } from "./prisma";
 
-export type GalleryPhoto = { id: string; src: string; caption: string };
+export type GalleryPhoto = Omit<Media, "alt"> & { caption: string };
 
 const SEEDED = "gallery.seeded";
 
@@ -18,9 +19,15 @@ const STARTER = [
 ] as const;
 
 const starterPhotos = (): GalleryPhoto[] =>
-  STARTER.map(([key, caption]) => ({ id: key, src: imageUrl(key), caption }));
+  STARTER.map(([key, caption]) => ({
+    id: key,
+    url: imageUrl(key),
+    caption,
+    video: false,
+    poster: null,
+  }));
 
-/** Photos for the public homepage. */
+/** Photos and videos for the homepage and Our Farm. */
 export async function getGallery(): Promise<GalleryPhoto[]> {
   try {
     const items = await prisma.galleryItem.findMany({
@@ -32,10 +39,10 @@ export async function getGallery(): Promise<GalleryPhoto[]> {
       const seeded = await prisma.setting.findUnique({ where: { key: SEEDED } });
       return seeded ? [] : starterPhotos();
     }
-    return items.map((i) => ({
-      id: i.id,
-      src: imageUrl(i.image.key),
-      caption: i.caption,
+    return items.map(({ id, caption, image }) => ({
+      ...toMedia(image),
+      id,
+      caption,
     }));
   } catch (err) {
     // The homepage must keep working if the database is unreachable.

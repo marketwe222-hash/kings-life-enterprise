@@ -62,7 +62,7 @@ enum Role {
   ADMIN
 }
 
-// ─── Images stored in Cloudflare R2 ─────────────────────────────────
+// ─── Images and videos stored in Cloudflare R2 ─────────────────────────────────
 
 model Image {
   id          String   @id @default(cuid())
@@ -74,11 +74,14 @@ model Image {
   size        Int
   width       Int?
   height      Int?
+  /// For a video: the still picture shown before it plays
+  posterKey   String?
   createdAt   DateTime @default(now())
 
   products     Product[]
   galleryItems GalleryItem[]
   posts        Post[]
+  postMedia    PostMedia[]
 }
 
 // ─── Products ───────────────────────────────────────────────────────
@@ -238,9 +241,23 @@ model Post {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
+  media PostMedia[]
+
   @@index([published, publishedAt])
   @@index([coverId])
   @@index([authorId])
+}
+
+/// The photos and videos of a post, in order. The first one is also its cover.
+model PostMedia {
+  postId    String
+  post      Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  imageId   String
+  image     Image  @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  sortOrder Int    @default(0)
+
+  @@id([postId, imageId])
+  @@index([imageId])
 }
 
 // ─── Consultation bookings ──────────────────────────────────────────

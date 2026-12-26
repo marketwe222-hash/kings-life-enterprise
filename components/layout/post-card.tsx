@@ -7,7 +7,7 @@ export function PostCard({ post }: { post: Post }) {
       href={`/blog/${post.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--color-primary-100)] bg-white transition-shadow hover:shadow-lg"
     >
-      <div className="aspect-[16/9] overflow-hidden bg-[var(--color-primary-50)]">
+      <div className="relative aspect-[16/9] overflow-hidden bg-[var(--color-primary-50)]">
         {post.cover ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -18,8 +18,13 @@ export function PostCard({ post }: { post: Post }) {
           />
         ) : (
           <div className="flex h-full items-center justify-center text-5xl" aria-hidden="true">
-            🌱
+            {post.hasVideo ? "🎬" : "🌱"}
           </div>
+        )}
+        {post.hasVideo && (
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white">
+            ▶ Video
+          </span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">

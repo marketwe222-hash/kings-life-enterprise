@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { getAdmin } from "@/lib/admin";
-import { imageUrl } from "@/lib/images";
+import { toMedia } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { PostEditor } from "./post-editor";
 
@@ -15,7 +15,10 @@ export default async function EditPostPage({
 
   const post = await prisma.post.findUnique({
     where: { id },
-    include: { cover: true },
+    include: {
+      cover: true,
+      media: { orderBy: { sortOrder: "asc" }, include: { image: true } },
+    },
   });
   if (!post) notFound();
   return (
@@ -28,7 +31,11 @@ export default async function EditPostPage({
         excerpt: post.excerpt,
         content: post.content,
         published: post.published,
-        cover: post.cover && { id: post.cover.id, url: imageUrl(post.cover.key) },
+        media: post.media.length
+          ? post.media.map((m) => toMedia(m.image))
+          : post.cover
+            ? [toMedia(post.cover)]
+            : [],
       }}
     />
   );

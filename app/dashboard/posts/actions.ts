@@ -3,12 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/prisma";
+import { freeSlug } from "@/lib/slug";
 
 export type PostInput = {
   title: string;
   excerpt: string;
   content: string;
-  coverId: string | null;
+  /** Photos and videos, in order */
+  mediaIds: string[];
   published: boolean;
 };
 
@@ -21,21 +23,6 @@ function refresh(slug: string) {
   revalidatePath("/dashboard/posts");
 }
 
-async function freeSlug(title: string) {
-  const base =
-    title
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 70) || "post";
-  for (let n = 1; ; n++) {
-    const slug = n === 1 ? base : `${base}-${n}`;
-    if (!(await prisma.post.findUnique({ where: { slug } }))) return slug;
-  }
-}
-
 export async function savePost(
   id: string | null,
   input: PostInput,
@@ -44,22 +31,27 @@ export async function savePost(
   const title = String(input.title).trim().slice(0, 160);
   const content = String(input.content).trim().slice(0, 50_000);
   if (!title) return { ok: false, error: "Please add a title." };
-  if (!content) return { ok: false, error: "Please write something first." };
+  const mediaIds = [...new Set(input.mediaIds.map(String))].slice(0, 20);
+  if (!content && mediaIds.length === 0)
+    return { ok: false, error: "Please write something, or add a photo or video." };
 
   const published = input.published === true;
   const data = {
     title,
     content,
     excerpt: String(input.excerpt).trim().slice(0, 300),
-    coverId: input.coverId ? String(input.coverId) : null,
+    coverId: mediaIds[0] ?? null,
     published,
   };
+
+  const media = mediaIds.map((imageId, sortOrder) => ({ imageId, sortOrder }));
 
   if (!id) {
     const post = await prisma.post.create({
       data: {
         ...data,
-        slug: await freeSlug(title),
+        media: { create: media },
+        slug: await freeSlug(title, (slug) => prisma.post.findUnique({ where: { slug } })),
         authorId: admin.id,
         publishedAt: published ? new Date() : null,
       },
@@ -75,6 +67,7 @@ export async function savePost(
     where: { id: old.id },
     data: {
       ...data,
+      media: { deleteMany: {}, create: media },
       publishedAt: old.publishedAt ?? (published ? new Date() : null),
     },
   });

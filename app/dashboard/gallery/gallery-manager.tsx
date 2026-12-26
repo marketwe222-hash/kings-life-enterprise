@@ -3,12 +3,15 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, ImagePlus, RefreshCw, Trash2 } from "lucide-react";
-import { IMAGE_TYPES, UploadError, uploadImage } from "@/components/dashboard/upload-image";
+import { MediaThumb } from "@/components/dashboard/media-thumb";
+import { UploadError } from "@/components/dashboard/upload-image";
+import { MEDIA_TYPES, uploadMedia } from "@/components/dashboard/upload-media";
+import type { GalleryPhoto } from "@/lib/gallery";
 import { ImagePicker } from "@/components/dashboard/image-picker";
 import { card, dangerButton, errorBox, input, plainButton, primaryButton } from "@/components/dashboard/styles";
 import { addPhoto, deletePhoto, movePhoto, replacePhoto, saveCaption, setPhotoVisible } from "./actions";
 
-type Photo = { id: string; src: string; caption: string; published: boolean };
+type Photo = GalleryPhoto & { published: boolean };
 
 export function GalleryManager({ photos }: { photos: Photo[] }) {
   const router = useRouter();
@@ -38,8 +41,10 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
   const addFiles = (files: File[]) =>
     run("Uploading…", async () => {
       for (const [i, file] of files.entries()) {
-        setBusy(`Uploading ${i + 1} of ${files.length}…`);
-        await addPhoto((await uploadImage(file)).id);
+        const label = `Uploading ${i + 1} of ${files.length}`;
+        setBusy(`${label}…`);
+        const media = await uploadMedia(file, (p) => setBusy(`${label}: ${p}%`));
+        await addPhoto(media.id);
       }
     });
 
@@ -49,7 +54,8 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
         <div>
           <h1 className="text-2xl font-semibold text-[var(--color-text)]">Gallery</h1>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-            Photos in the Farm Gallery on the homepage. Changes show at once.
+            The Farm Gallery on the homepage and on Our Farm. To swap a photo or
+            video, press <strong>Change</strong> under it.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -58,7 +64,7 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
             onPick={(image) => run("Adding the photo…", () => addPhoto(image.id))}
           />
           <button type="button" className={primaryButton} disabled={!!busy} onClick={() => addRef.current?.click()}>
-            <ImagePlus size={16} /> Upload photos
+            <ImagePlus size={16} /> Upload photos or videos
           </button>
         </div>
       </div>
@@ -66,10 +72,10 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
       <input
         ref={addRef}
         type="file"
-        accept={IMAGE_TYPES}
+        accept={MEDIA_TYPES}
         multiple
         hidden
-        aria-label="Add photos"
+        aria-label="Add photos or videos"
         onChange={(e) => {
           const files = [...(e.target.files ?? [])];
           e.target.value = "";
@@ -79,7 +85,7 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
       <input
         ref={replaceRef}
         type="file"
-        accept={IMAGE_TYPES}
+        accept={MEDIA_TYPES}
         hidden
         aria-label="Replace photo"
         onChange={(e) => {
@@ -87,8 +93,9 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
           e.target.value = "";
           const id = replacing.current;
           if (file && id)
-            run("Replacing the photo…", async () => {
-              await replacePhoto(id, (await uploadImage(file)).id);
+            run("Uploading…", async () => {
+              const media = await uploadMedia(file, (p) => setBusy(`Uploading: ${p}%`));
+              await replacePhoto(id, media.id);
             });
         }}
       />
@@ -98,18 +105,16 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
 
       {photos.length === 0 ? (
         <p className={`${card} p-10 text-center text-sm text-[var(--color-text-muted)]`}>
-          No photos yet, so the gallery is hidden on the homepage. Add one to show it.
+          The gallery is empty, so it is hidden on the site. Add a photo or video to show it.
         </p>
       ) : (
         <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {photos.map((photo, i) => (
             <li key={photo.id} className={`${card} overflow-hidden`}>
               <div className="relative aspect-[4/3] bg-[var(--color-primary-50)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo.src}
-                  alt={photo.caption || "Gallery photo"}
-                  className={`h-full w-full object-cover ${photo.published ? "" : "opacity-40"}`}
+                <MediaThumb
+                  media={{ ...photo, alt: photo.caption || "Gallery item" }}
+                  className={photo.published ? "" : "opacity-40"}
                 />
                 {!photo.published && (
                   <span className="absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white">
@@ -148,7 +153,7 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
                       replaceRef.current?.click();
                     }}
                   >
-                    <RefreshCw size={14} /> Replace
+                    <RefreshCw size={14} /> Change
                   </button>
                   <button type="button" className={plainButton} disabled={!!busy} onClick={() => run("Saving…", () => setPhotoVisible(photo.id, !photo.published))}>
                     {photo.published ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -159,7 +164,7 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
                     className={dangerButton}
                     disabled={!!busy}
                     onClick={() => {
-                      if (confirm("Remove this photo from the gallery? It stays in Images."))
+                      if (confirm("Remove this from the gallery? It stays in Photos & videos."))
                         run("Removing…", () => deletePhoto(photo.id));
                     }}
                   >

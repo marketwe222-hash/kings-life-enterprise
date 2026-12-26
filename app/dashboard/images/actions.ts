@@ -32,13 +32,17 @@ export async function deleteImage(id: string): Promise<boolean> {
       products: { none: {} },
       galleryItems: { none: {} },
       posts: { none: {} },
+      postMedia: { none: {} },
     },
   });
   if (count === 0) return false;
-  try {
-    await deleteObject(image.key);
-  } catch (err) {
-    console.error(`Could not delete ${image.key} from R2:`, err);
+  for (const key of [image.key, image.posterKey]) {
+    if (!key) continue;
+    try {
+      await deleteObject(key);
+    } catch (err) {
+      console.error(`Could not delete ${key} from R2:`, err);
+    }
   }
   revalidatePath("/dashboard/images");
   return true;

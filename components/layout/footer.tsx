@@ -28,12 +28,13 @@ const columns = [
     ],
   },
   {
-    title: "Popular products",
+    title: "Order",
     links: [
-      ["Broiler chickens", "/products/broiler-chicken"],
-      ["Day-old chicks", "/products/day-old-chicks"],
-      ["Fresh plantains", "/products/plantain"],
-      ["Fruit tree saplings", "/products/fruit-tree-saplings"],
+      ["Poultry & eggs", "/products?category=poultry"],
+      ["Plantain & cassava", "/products?category=plantations"],
+      ["Seedlings", "/products?category=nurseries"],
+      ["Fertilizer", "/products?category=fertilizer"],
+      ["Processed foods", "/products?category=processed"],
     ],
   },
 ] as const;

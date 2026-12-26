@@ -3,12 +3,15 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Copy, ImagePlus, Images, Trash2 } from "lucide-react";
-import { IMAGE_TYPES, UploadError, uploadImage } from "@/components/dashboard/upload-image";
+import { MediaThumb } from "@/components/dashboard/media-thumb";
+import { UploadError } from "@/components/dashboard/upload-image";
+import { MEDIA_TYPES, uploadMedia } from "@/components/dashboard/upload-media";
+import type { Media } from "@/lib/media";
 import { card, dangerButton, errorBox, input, plainButton, primaryButton } from "@/components/dashboard/styles";
 import { addPhoto } from "../gallery/actions";
 import { deleteImage, refreshImages, saveDescription } from "./actions";
 
-type LibraryImage = { id: string; url: string; alt: string; info: string; usedIn: string[] };
+type LibraryImage = Media & { info: string; usedIn: string[] };
 
 export function ImageLibrary({ images, total }: { images: LibraryImage[]; total: number }) {
   const router = useRouter();
@@ -38,7 +41,7 @@ export function ImageLibrary({ images, total }: { images: LibraryImage[]; total:
       setCopied(image.id);
       setTimeout(() => setCopied(""), 2000);
     } catch {
-      setError("The link could not be copied. Right-click the image and copy its address.");
+      setError("The link could not be copied. Open it and copy the address from the browser.");
     }
   }
 
@@ -46,19 +49,19 @@ export function ImageLibrary({ images, total }: { images: LibraryImage[]; total:
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-[var(--color-text)]">Images</h1>
+          <h1 className="text-2xl font-semibold text-[var(--color-text)]">Photos &amp; videos</h1>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-            {total} {total === 1 ? "image" : "images"} ready to use in the gallery and the blog.
+            {total} {total === 1 ? "file" : "files"} ready to use in the gallery, the products and the blog.
           </p>
         </div>
         <button type="button" className={primaryButton} disabled={!!busy} onClick={() => fileRef.current?.click()}>
-          <ImagePlus size={16} /> Upload images
+          <ImagePlus size={16} /> Upload photos or videos
         </button>
       </div>
       <input
         ref={fileRef}
         type="file"
-        accept={IMAGE_TYPES}
+        accept={MEDIA_TYPES}
         multiple
         hidden
         aria-label="Upload images"
@@ -68,8 +71,9 @@ export function ImageLibrary({ images, total }: { images: LibraryImage[]; total:
           if (files.length)
             run("Uploading…", async () => {
               for (const [i, file] of files.entries()) {
-                setBusy(`Uploading ${i + 1} of ${files.length}…`);
-                await uploadImage(file);
+                const label = `Uploading ${i + 1} of ${files.length}`;
+                setBusy(`${label}…`);
+                await uploadMedia(file, (p) => setBusy(`${label}: ${p}%`));
               }
               await refreshImages();
             });
@@ -80,15 +84,14 @@ export function ImageLibrary({ images, total }: { images: LibraryImage[]; total:
 
       {images.length === 0 ? (
         <p className={`${card} p-10 text-center text-sm text-[var(--color-text-muted)]`}>
-          No images yet. Upload some here, or run the import for the new-images folder.
+          Nothing here yet. Upload something, or run the import for the new-images folder.
         </p>
       ) : (
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {images.map((image, i) => (
             <li key={image.id} className={`${card} overflow-hidden`}>
               <a href={image.url} target="_blank" rel="noopener noreferrer" className="block aspect-[4/3] bg-[var(--color-primary-50)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image.url} alt={image.alt || `Image ${i + 1}`} loading="lazy" className="h-full w-full object-contain" />
+                <MediaThumb media={{ ...image, alt: image.alt || `Item ${i + 1}` }} className="object-contain" />
               </a>
               <div className="space-y-3 p-4">
                 <input
@@ -128,10 +131,10 @@ export function ImageLibrary({ images, total }: { images: LibraryImage[]; total:
                     disabled={!!busy || image.usedIn.length > 0}
                     title={image.usedIn.length ? `Still used: ${image.usedIn.join(", ")}` : undefined}
                     onClick={() => {
-                      if (confirm("Delete this image for good? Any page using its link will lose it."))
+                      if (confirm("Delete this for good? Any page using its link will lose it."))
                         run("Deleting…", async () => {
                           if (!(await deleteImage(image.id)))
-                            setError("This image is still used on the site, so it was not deleted.");
+                            setError("This is still used on the site, so it was not deleted.");
                         });
                     }}
                   >

@@ -3,8 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ExternalLink, Trash2 } from "lucide-react";
-import { IMAGE_TYPES, UploadError, uploadImage } from "@/components/dashboard/upload-image";
+import { ArrowLeft, ArrowRight, ExternalLink, ImagePlus, Trash2, X } from "lucide-react";
+import { MediaThumb } from "@/components/dashboard/media-thumb";
+import { UploadError } from "@/components/dashboard/upload-image";
+import { MEDIA_TYPES, uploadMedia } from "@/components/dashboard/upload-media";
+import type { Media } from "@/lib/media";
 import { ImagePicker } from "@/components/dashboard/image-picker";
 import { card, dangerButton, errorBox, input, plainButton, primaryButton } from "@/components/dashboard/styles";
 import { deletePost, savePost } from "../actions";
@@ -16,7 +19,7 @@ type Post = {
   excerpt: string;
   content: string;
   published: boolean;
-  cover: { id: string; url: string } | null;
+  media: Media[];
 };
 
 export function PostEditor({ post }: { post: Post | null }) {
@@ -24,7 +27,7 @@ export function PostEditor({ post }: { post: Post | null }) {
   const [title, setTitle] = useState(post?.title ?? "");
   const [excerpt, setExcerpt] = useState(post?.excerpt ?? "");
   const [content, setContent] = useState(post?.content ?? "");
-  const [cover, setCover] = useState(post?.cover ?? null);
+  const [media, setMedia] = useState<Media[]>(post?.media ?? []);
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
@@ -46,13 +49,23 @@ export function PostEditor({ post }: { post: Post | null }) {
     }
   }
 
+  const add = (item: Media) =>
+    setMedia((old) => (old.some((m) => m.id === item.id) ? old : [...old, item]));
+
+  const move = (from: number, to: number) =>
+    setMedia((old) => {
+      const next = [...old];
+      [next[from], next[to]] = [next[to], next[from]];
+      return next;
+    });
+
   const save = (published: boolean) =>
     run("Saving…", async () => {
       const result = await savePost(post?.id ?? null, {
         title,
         excerpt,
         content,
-        coverId: cover?.id ?? null,
+        mediaIds: media.map((m) => m.id),
         published,
       });
       if (!result.ok) return setError(result.error);
@@ -87,33 +100,62 @@ export function PostEditor({ post }: { post: Post | null }) {
           <input id="title" value={title} maxLength={160} onChange={(e) => setTitle(e.target.value)} className={input} />
         </div>
         <div>
-          <span className={label}>Cover photo (optional)</span>
-          {cover && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={cover.url} alt="Cover" className="mb-3 aspect-[16/9] w-full max-w-md rounded-lg object-cover" />
+          <span className={label}>Photos and videos (optional)</span>
+          <p className="mb-3 text-xs text-[var(--color-text-subtle)]">
+            Add as many as you like, or none. The first one is shown at the top of the post.
+          </p>
+          {media.length > 0 && (
+            <ul className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {media.map((item, i) => (
+                <li key={item.id} className="overflow-hidden rounded-lg border border-[var(--color-border)]">
+                  <div className="aspect-video bg-[var(--color-primary-50)]">
+                    <MediaThumb media={{ ...item, alt: item.alt || `Item ${i + 1}` }} />
+                  </div>
+                  <div className="flex items-center justify-between gap-1 p-2">
+                    <span className="flex gap-1">
+                      <button type="button" aria-label="Move earlier" className={plainButton} disabled={i === 0} onClick={() => move(i, i - 1)}>
+                        <ArrowLeft size={14} />
+                      </button>
+                      <button type="button" aria-label="Move later" className={plainButton} disabled={i === media.length - 1} onClick={() => move(i, i + 1)}>
+                        <ArrowRight size={14} />
+                      </button>
+                    </span>
+                    <button type="button" aria-label={`Remove item ${i + 1}`} className={plainButton} onClick={() => setMedia(media.filter((m) => m.id !== item.id))}>
+                      <X size={14} />
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
           <div className="flex flex-wrap gap-2">
             <label className={`${plainButton} cursor-pointer focus-within:ring-2 focus-within:ring-primary-500`}>
-              {cover ? "Upload another" : "Upload photo"}
+              <ImagePlus size={16} /> Upload photos or videos
               <input
                 type="file"
-                accept={IMAGE_TYPES}
+                accept={MEDIA_TYPES}
+                multiple
                 className="sr-only"
                 disabled={!!busy}
                 onChange={(e) => {
-                  const file = e.target.files?.[0];
+                  const files = [...(e.target.files ?? [])];
                   e.target.value = "";
-                  if (file) run("Uploading the photo…", async () => setCover(await uploadImage(file)));
+                  if (files.length)
+                    run("Uploading…", async () => {
+                      for (const [i, file] of files.entries()) {
+                        const text = `Uploading ${i + 1} of ${files.length}`;
+                        setBusy(`${text}…`);
+                        add(await uploadMedia(file, (p) => setBusy(`${text}: ${p}%`)));
+                      }
+                    });
                 }}
               />
             </label>
-            <ImagePicker disabled={!!busy} onPick={(image) => setCover(image)} />
-            {cover && (
-              <button type="button" className={plainButton} onClick={() => setCover(null)}>
-                Remove photo
-              </button>
-            )}
+            <ImagePicker disabled={!!busy} onPick={add} />
           </div>
+          {busy.startsWith("Uploading") && (
+            <p className="mt-2 text-sm text-[var(--color-text-muted)]">{busy}</p>
+          )}
         </div>
         <div>
           <label className={label} htmlFor="excerpt">Short summary (optional)</label>
@@ -121,7 +163,7 @@ export function PostEditor({ post }: { post: Post | null }) {
           <p className="mt-1 text-xs text-[var(--color-text-subtle)]">Shown on the blog cards. If empty, the start of the text is used.</p>
         </div>
         <div>
-          <label className={label} htmlFor="content">Text</label>
+          <label className={label} htmlFor="content">Text (optional if you add a photo or video)</label>
           <textarea id="content" rows={16} value={content} onChange={(e) => setContent(e.target.value)} className={input} />
           <p className="mt-1 text-xs text-[var(--color-text-subtle)]">
             Leave an empty line between paragraphs. Start a line with ## to make it a heading.

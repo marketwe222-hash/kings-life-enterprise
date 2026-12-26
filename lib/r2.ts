@@ -1,9 +1,12 @@
 // lib/r2.ts — server only. Uploads and deletes files in Cloudflare R2.
 import {
   DeleteObjectCommand,
+  GetObjectCommand,
+  HeadObjectCommand,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 let client: S3Client | undefined;
 
@@ -58,4 +61,29 @@ export async function putObject(Key: string, Body: Buffer, ContentType: string) 
 export async function deleteObject(Key: string) {
   const { client, Bucket } = r2();
   await client.send(new DeleteObjectCommand({ Bucket, Key }));
+}
+
+/** An address the browser may send one file to, for the next 30 minutes.
+ *  Videos go straight to R2 because they are too big for the web server. */
+export async function signedUploadUrl(Key: string, ContentType: string) {
+  const { client, Bucket } = r2();
+  return getSignedUrl(
+    client,
+    new PutObjectCommand({ Bucket, Key, ContentType }),
+    { expiresIn: 1800 },
+  );
+}
+
+/** Size, type and first bytes of a file, to check what was really uploaded. */
+export async function inspectObject(Key: string) {
+  const { client, Bucket } = r2();
+  const head = await client.send(new HeadObjectCommand({ Bucket, Key }));
+  const start = await client.send(
+    new GetObjectCommand({ Bucket, Key, Range: "bytes=0-15" }),
+  );
+  return {
+    size: head.ContentLength ?? 0,
+    type: head.ContentType ?? "",
+    start: Buffer.from((await start.Body?.transformToByteArray()) ?? []),
+  };
 }

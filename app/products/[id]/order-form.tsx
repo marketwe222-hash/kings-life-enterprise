@@ -11,15 +11,15 @@ export function OrderForm({
 }: {
   name: string;
   variants: string[];
-  minOrder: string;
+  minOrder: string | null;
 }) {
-  const [variant, setVariant] = useState(variants[0]);
+  const [variant, setVariant] = useState(variants[0] ?? "");
   const [quantity, setQuantity] = useState("");
   const [notes, setNotes] = useState("");
 
   const details = [
     `Product: ${name}`,
-    `Type: ${variant}`,
+    variant && `Type: ${variant}`,
     quantity.trim() && `Quantity: ${quantity.trim()}`,
     notes.trim() && `Notes: ${notes.trim()}`,
   ].filter(Boolean);
@@ -31,7 +31,7 @@ export function OrderForm({
 
   return (
     <div className="mt-8 space-y-5">
-      <fieldset>
+      {variants.length > 0 && <fieldset>
         <legend className={label}>Choose a type</legend>
         <div className="flex flex-wrap gap-2">
           {variants.map((v) => (
@@ -51,7 +51,7 @@ export function OrderForm({
             </label>
           ))}
         </div>
-      </fieldset>
+      </fieldset>}
 
       <div>
         <label className={label} htmlFor="quantity">How many?</label>
@@ -60,7 +60,7 @@ export function OrderForm({
           value={quantity}
           maxLength={60}
           onChange={(e) => setQuantity(e.target.value)}
-          placeholder={`At least ${minOrder}`}
+          placeholder={minOrder ? `At least ${minOrder}` : ""}
           className={field}
         />
       </div>

@@ -1,6 +1,8 @@
-// lib/products.ts — everything the farm sells, for the list and the product pages
+// lib/products.ts — the products the site started with.
+// They are copied into the database the first time an admin opens
+// Dashboard > Products. From then on they are managed there, not here.
 
-export type Product = {
+export type StarterProduct = {
   /** Web address of the product: /products/<id> */
   id: string;
   category: string;
@@ -26,7 +28,7 @@ export const categories = [
   { key: "consultancy", label: "Consultancy", emoji: "📋" },
 ];
 
-export const products: Product[] = [
+export const products: StarterProduct[] = [
   {
     id: "broiler-chicken",
     category: "poultry",
@@ -217,6 +219,19 @@ export const products: Product[] = [
   },
 ];
 
-export function getCategory(key: string) {
-  return categories.find((c) => c.key === key);
-}
+/** A product as the public pages show it. */
+export type Product = {
+  /** Web address of the product: /products/<slug> */
+  slug: string;
+  category: string;
+  categoryLabel: string;
+  emoji: string;
+  name: string;
+  tagline: string;
+  description: string;
+  variants: string[];
+  badge: string | null;
+  unit: string | null;
+  minOrder: string | null;
+  image: string | null;
+};
