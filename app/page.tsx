@@ -5,8 +5,6 @@ import { StatsBar } from "@/components/layout/stats-bar";
 import { WaveDivider } from "@/components/layout/wave-divider";
 import { Gallery } from "@/components/layout/gallery";
 import { BlogPreview } from "@/components/layout/blog-preview";
-import { About } from "@/components/layout/about";
-import { Contact } from "@/components/layout/contact";
 import { getGallery } from "@/lib/gallery";
 
 // Saved copy, refreshed at once when an admin changes something
@@ -25,8 +23,6 @@ export default async function LandingPage() {
 
         <Gallery photos={photos} />
         <BlogPreview />
-        <About />
-        <Contact />
       </main>
     </div>
   );
