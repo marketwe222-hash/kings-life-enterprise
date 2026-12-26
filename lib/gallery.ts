@@ -1,7 +1,6 @@
 // lib/gallery.ts — server only.
 import { imageUrl } from "./images";
 import { prisma } from "./prisma";
-import { deleteObject } from "./r2";
 
 export type GalleryPhoto = { id: string; src: string; caption: string };
 
@@ -65,29 +64,5 @@ export async function seedGallery() {
   } catch (err) {
     // Someone else opened the page at the same moment and already did it.
     if ((err as { code?: string }).code !== "P2002") throw err;
-  }
-}
-
-/** Removes an image nobody uses any more, from the database and from R2. */
-export async function deleteImageIfUnused(id: string) {
-  const image = await prisma.image.findUnique({
-    where: { id },
-    include: {
-      _count: { select: { products: true, galleryItems: true, posts: true } },
-    },
-  });
-  if (!image) return;
-  const { products, galleryItems, posts } = image._count;
-  if (products + galleryItems + posts > 0) return;
-
-  await prisma.image.delete({ where: { id } });
-  // Only files uploaded from the dashboard. The original photos are also used
-  // on other pages, so their files stay.
-  if (image.key.startsWith("uploads/")) {
-    try {
-      await deleteObject(image.key);
-    } catch (err) {
-      console.error(`Could not delete ${image.key} from R2:`, err);
-    }
   }
 }

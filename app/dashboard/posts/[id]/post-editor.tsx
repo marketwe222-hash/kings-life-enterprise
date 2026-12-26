@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ExternalLink, Trash2 } from "lucide-react";
 import { IMAGE_TYPES, UploadError, uploadImage } from "@/components/dashboard/upload-image";
+import { ImagePicker } from "@/components/dashboard/image-picker";
 import { card, dangerButton, errorBox, input, plainButton, primaryButton } from "@/components/dashboard/styles";
 import { deletePost, savePost } from "../actions";
 
@@ -93,7 +94,7 @@ export function PostEditor({ post }: { post: Post | null }) {
           )}
           <div className="flex flex-wrap gap-2">
             <label className={`${plainButton} cursor-pointer focus-within:ring-2 focus-within:ring-primary-500`}>
-              {cover ? "Change photo" : "Choose photo"}
+              {cover ? "Upload another" : "Upload photo"}
               <input
                 type="file"
                 accept={IMAGE_TYPES}
@@ -106,6 +107,7 @@ export function PostEditor({ post }: { post: Post | null }) {
                 }}
               />
             </label>
+            <ImagePicker disabled={!!busy} onPick={(image) => setCover(image)} />
             {cover && (
               <button type="button" className={plainButton} onClick={() => setCover(null)}>
                 Remove photo

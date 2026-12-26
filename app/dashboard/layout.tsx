@@ -17,6 +17,7 @@ import {
   ChevronRight,
   UserCircle,
   Images,
+  FolderOpen,
   Newspaper,
   CalendarDays,
 } from "lucide-react";
@@ -25,6 +26,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/bookings", label: "Bookings", icon: CalendarDays },
+  { href: "/dashboard/images", label: "Images", icon: FolderOpen },
   { href: "/dashboard/gallery", label: "Gallery", icon: Images },
   { href: "/dashboard/posts", label: "Blog", icon: Newspaper },
   { href: "/dashboard/users", label: "Users", icon: Users },

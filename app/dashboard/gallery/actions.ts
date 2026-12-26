@@ -2,33 +2,39 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
-import { deleteImageIfUnused } from "@/lib/gallery";
+import { seedGallery } from "@/lib/gallery";
 import { prisma } from "@/lib/prisma";
 
 function refresh() {
   revalidatePath("/");
   revalidatePath("/dashboard/gallery");
+  revalidatePath("/dashboard/images");
 }
 
 export async function addPhoto(imageId: string) {
   await requireAdmin();
+  // Keeps the starter photos if this is the very first change.
+  await seedGallery();
+  const image = await prisma.image.findUniqueOrThrow({
+    where: { id: String(imageId) },
+  });
   const last = await prisma.galleryItem.aggregate({ _max: { sortOrder: true } });
   await prisma.galleryItem.create({
-    data: { imageId: String(imageId), sortOrder: (last._max.sortOrder ?? -1) + 1 },
+    data: {
+      imageId: image.id,
+      caption: image.alt,
+      sortOrder: (last._max.sortOrder ?? -1) + 1,
+    },
   });
   refresh();
 }
 
 export async function replacePhoto(id: string, imageId: string) {
   await requireAdmin();
-  const old = await prisma.galleryItem.findUniqueOrThrow({
-    where: { id: String(id) },
-  });
   await prisma.galleryItem.update({
-    where: { id: old.id },
+    where: { id: String(id) },
     data: { imageId: String(imageId) },
   });
-  await deleteImageIfUnused(old.imageId);
   refresh();
 }
 
@@ -70,7 +76,7 @@ export async function movePhoto(id: string, step: -1 | 1) {
 
 export async function deletePhoto(id: string) {
   await requireAdmin();
-  const item = await prisma.galleryItem.delete({ where: { id: String(id) } });
-  await deleteImageIfUnused(item.imageId);
+  // The image itself stays in Dashboard > Images.
+  await prisma.galleryItem.delete({ where: { id: String(id) } });
   refresh();
 }

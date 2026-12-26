@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, ImagePlus, RefreshCw, Trash2 } from "lucide-react";
 import { IMAGE_TYPES, UploadError, uploadImage } from "@/components/dashboard/upload-image";
+import { ImagePicker } from "@/components/dashboard/image-picker";
 import { card, dangerButton, errorBox, input, plainButton, primaryButton } from "@/components/dashboard/styles";
 import { addPhoto, deletePhoto, movePhoto, replacePhoto, saveCaption, setPhotoVisible } from "./actions";
 
@@ -51,9 +52,15 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
             Photos in the Farm Gallery on the homepage. Changes show at once.
           </p>
         </div>
-        <button type="button" className={primaryButton} disabled={!!busy} onClick={() => addRef.current?.click()}>
-          <ImagePlus size={16} /> Add photos
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <ImagePicker
+            disabled={!!busy}
+            onPick={(image) => run("Adding the photo…", () => addPhoto(image.id))}
+          />
+          <button type="button" className={primaryButton} disabled={!!busy} onClick={() => addRef.current?.click()}>
+            <ImagePlus size={16} /> Upload photos
+          </button>
+        </div>
       </div>
 
       <input
@@ -152,11 +159,11 @@ export function GalleryManager({ photos }: { photos: Photo[] }) {
                     className={dangerButton}
                     disabled={!!busy}
                     onClick={() => {
-                      if (confirm("Delete this photo from the gallery? This cannot be undone."))
-                        run("Deleting…", () => deletePhoto(photo.id));
+                      if (confirm("Remove this photo from the gallery? It stays in Images."))
+                        run("Removing…", () => deletePhoto(photo.id));
                     }}
                   >
-                    <Trash2 size={14} /> Delete
+                    <Trash2 size={14} /> Remove
                   </button>
                 </div>
               </div>

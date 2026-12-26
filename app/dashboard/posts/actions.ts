@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
-import { deleteImageIfUnused } from "@/lib/gallery";
 import { prisma } from "@/lib/prisma";
 
 export type PostInput = {
@@ -79,8 +78,6 @@ export async function savePost(
       publishedAt: old.publishedAt ?? (published ? new Date() : null),
     },
   });
-  if (old.coverId && old.coverId !== data.coverId)
-    await deleteImageIfUnused(old.coverId);
   refresh(old.slug);
   return { ok: true, id: old.id };
 }
@@ -88,6 +85,5 @@ export async function savePost(
 export async function deletePost(id: string) {
   await requireAdmin();
   const post = await prisma.post.delete({ where: { id: String(id) } });
-  if (post.coverId) await deleteImageIfUnused(post.coverId);
   refresh(post.slug);
 }

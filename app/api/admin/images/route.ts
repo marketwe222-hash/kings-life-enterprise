@@ -21,6 +21,26 @@ function detectType(b: Buffer) {
 const fail = (error: string, status: number) =>
   Response.json({ error }, { status });
 
+const PAGE = 30;
+
+/** The image library, newest first, for the "Choose from library" window. */
+export async function GET(request: Request) {
+  if (!(await getAdmin())) return fail("Please sign in as an admin.", 401);
+  const cursor = new URL(request.url).searchParams.get("after");
+  const rows = await prisma.image.findMany({
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: PAGE + 1,
+    ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
+  });
+  const images = rows
+    .slice(0, PAGE)
+    .map((i) => ({ id: i.id, url: imageUrl(i.key), alt: i.alt }));
+  return Response.json({
+    images,
+    next: rows.length > PAGE ? images[PAGE - 1].id : null,
+  });
+}
+
 export async function POST(request: Request) {
   if (!(await getAdmin())) return fail("Please sign in as an admin.", 401);
   if (!isR2Ready())
