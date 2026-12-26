@@ -99,7 +99,7 @@ const zones = [
     hectares: "2 ha",
     crops: "Broilers · Layers · Guinea Fowl · Turkeys",
     image:
-      photo("photo-1612170153139-6f881ff067e0", 900),
+      photo("photo-1589922585952-b31ed31b2c92", 900),
     description:
       "Three ventilated poultry houses with outdoor paddocks for free-range access. Birds are raised on custom organic feed formulated on-site.",
     color: "#b45309",

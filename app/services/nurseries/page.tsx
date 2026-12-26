@@ -65,7 +65,7 @@ const plants = [
     category: "Ornamentals",
     emoji: "🌺",
     image:
-      photo("photo-1587300003388-59208cc962cb", 700),
+      photo("photo-1567990989224-6441e1483ac8", 700),
     tagline: "Vivid year-round blooms",
     description:
       "Multi-coloured Hibiscus shrubs ideal for hedging, pot displays and garden borders. Low maintenance, thrives in tropical heat.",
@@ -111,7 +111,7 @@ const plants = [
     category: "Shade Trees",
     emoji: "🌿",
     image:
-      photo("photo-1502082553048-f009c37129b9", 700),
+      photo("photo-1509414556967-312906f278a0", 700),
     tagline: "Fast-growing, aromatic",
     description:
       "Rapid-growing shade and timber tree widely used for windbreaks, reforestation and firewood. Reaches 5m in 18 months.",
@@ -134,7 +134,7 @@ const plants = [
     category: "Medicinal",
     emoji: "🌱",
     image:
-      photo("photo-1416879595882-3373a0480b5b", 700),
+      photo("photo-1771643033515-0028fd03b708", 700),
     tagline: "The miracle tree",
     description:
       "Superfood tree with edible leaves, pods and seeds. Exceptionally drought-tolerant. Used medicinally and as a nutritional supplement across Central Africa.",
@@ -157,7 +157,7 @@ const plants = [
     category: "Hedging",
     emoji: "🌸",
     image:
-      photo("photo-1596133894082-a1b03e06e58d", 700),
+      photo("photo-1621151426120-54f14ddd34da", 700),
     tagline: "Vibrant security hedging",
     description:
       "Dense thorned hedging plant with spectacular bracts in pink, purple and orange. Forms an impenetrable boundary while adding striking colour.",
@@ -203,7 +203,7 @@ const plants = [
     category: "Ornamentals",
     emoji: "🌴",
     image:
-      photo("photo-1558618666-fcd25c85cd64", 700),
+      photo("photo-1598531403144-43fdb36c9ae8", 700),
     tagline: "Tropical elegance indoors & out",
     description:
       "Areca palms for indoor and outdoor tropical landscaping. Excellent air purifiers. Supplied in 20L pots ready for immediate display.",

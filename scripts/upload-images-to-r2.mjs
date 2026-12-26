@@ -31,8 +31,10 @@ const TYPES = {
   ".gif": "image/gif",
 };
 
-async function findPhotoIds() {
+/** Everything the pages use: stock photo ids and files from public/images. */
+async function findImages() {
   const ids = new Set();
+  const localFiles = new Set();
   for (const dir of ["app", "components"]) {
     const files = await readdir(path.join(ROOT, dir), {
       recursive: true,
@@ -42,13 +44,15 @@ async function findPhotoIds() {
       if (!f.isFile() || !/\.tsx?$/.test(f.name)) continue;
       const text = await readFile(path.join(f.parentPath ?? f.path, f.name), "utf8");
       for (const [id] of text.matchAll(/photo-\d+-[0-9a-f]+/g)) ids.add(id);
+      for (const [, name] of text.matchAll(/localImage\("([^"]+)"\)/g)) localFiles.add(name);
     }
   }
-  return [...ids].sort();
+  return { ids: [...ids].sort(), localFiles: [...localFiles].sort() };
 }
 
 const jobs = [];
-for (const id of await findPhotoIds()) {
+const { ids, localFiles } = await findImages();
+for (const id of ids) {
   for (const w of WIDTHS) {
     jobs.push({
       key: `photos/${id}-${w}.webp`,
@@ -66,7 +70,7 @@ for (const id of await findPhotoIds()) {
     });
   }
 }
-for (const file of (await readdir(path.join(ROOT, "public/images"))).sort()) {
+for (const file of localFiles) {
   const type = TYPES[path.extname(file).toLowerCase()];
   if (!type) continue;
   jobs.push({

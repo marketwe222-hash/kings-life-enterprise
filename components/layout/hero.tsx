@@ -18,14 +18,14 @@ const slides = [
     gradient: "from-green-950/90 via-green-900/70 to-green-800/40",
   },
   {
-    image: localImage("poultry.png"),
+    image: localImage("poultry.webp"),
     title: "Professional Poultry Farming",
     description:
       "Expert consultation for profitable and sustainable poultry operations",
     gradient: "from-emerald-950/90 via-emerald-900/70 to-emerald-800/40",
   },
   {
-    image: localImage("plantation.png"),
+    image: localImage("plantation.webp"),
     title: "Oil & Plantation Management",
     description:
       "Maximize productivity with professional plantation consulting services",

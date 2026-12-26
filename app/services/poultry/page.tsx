@@ -48,7 +48,7 @@ const birds = [
     breed: "Cobb 500 & Ross 308",
     emoji: "🍗",
     image:
-      photo("photo-1612170153139-6f881ff067e0", 900),
+      photo("photo-1589922583749-6b8473a85048", 900),
     tagline: "Market-ready in 6 weeks",
     description:
       "Fast-growing Cobb 500 broilers raised on organic feed with strict biosecurity. Superior feed conversion ratio means leaner, tastier meat.",
@@ -68,7 +68,7 @@ const birds = [
     breed: "British United & Nicholas",
     emoji: "🦃",
     image:
-      photo("photo-1574672280600-4accfa5b6f98", 900),
+      photo("photo-1758891245104-d3b1b3663d0e", 900),
     tagline: "Premium festive birds",
     description:
       "Slow-grown Nicholas White turkeys for premium meat quality. Our turkeys roam outdoor paddocks and are finished on grain for exceptional flavour.",
@@ -88,7 +88,7 @@ const birds = [
     breed: "Helmeted Guinea",
     emoji: "🐦",
     image:
-      photo("photo-1589652717521-10c0d092dea9", 900),
+      photo("photo-1701717546877-4a262ff7b9e9", 900),
     tagline: "Gamey, lean, delicious",
     description:
       "Hardy Helmeted Guinea Fowl that thrive in Cameroon's climate. Lean, gamey meat popular in fine dining. Also sold live for backyard pest control.",
@@ -128,7 +128,7 @@ const birds = [
     breed: "Vaccinated Starter Stock",
     emoji: "🐣",
     image:
-      photo("photo-1524824267900-2b50a6b19b1d", 900),
+      photo("photo-1694854038360-56b29a16fb0c", 900),
     tagline: "Vaccinated & certified",
     description:
       "Marek's & Newcastle vaccinated day-old chicks for broiler or layer operations. Sourced from certified hatcheries. Delivery available across Yaoundé.",

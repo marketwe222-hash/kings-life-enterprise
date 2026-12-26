@@ -41,7 +41,7 @@ const crops = [
     name: "Cassava",
     icon: "🥔",
     image:
-      photo("photo-1596040033229-a9821ebd058d", 800),
+      photo("photo-1757281096972-10fd02b0f5ea", 800),
     tagline: "Drought-resistant powerhouse",
     description: "Drought-resistant cassava for food and industrial use",
     benefits: ["Multiple varieties", "High starch content", "Long shelf life"],
@@ -51,7 +51,7 @@ const crops = [
     name: "Maize",
     icon: "🌽",
     image:
-      photo("photo-1558618666-fcd25c85cd64", 800),
+      photo("photo-1551810080-3eb3be72d3f4", 800),
     tagline: "Golden grain, superior yield",
     description: "Hybrid maize varieties with superior yields",
     benefits: ["Fast growing", "High nutrition", "Market ready"],

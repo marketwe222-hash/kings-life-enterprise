@@ -75,7 +75,7 @@ const products: Product[] = [
     badge: "Best Seller",
     unit: "Per bird",
     minOrder: "5 birds",
-    unsplashId: "photo-1548550023-2bdb3c5beed7",
+    unsplashId: "photo-1589922583749-6b8473a85048",
   },
   {
     id: "farm-eggs",
@@ -101,7 +101,7 @@ const products: Product[] = [
     variants: ["Broiler chicks", "Layer chicks"],
     unit: "Per chick",
     minOrder: "50 chicks",
-    unsplashId: "photo-1612170153139-6f881ff067e0",
+    unsplashId: "photo-1588433548732-cfaca6a7022f",
   },
   {
     id: "plantain",
@@ -128,7 +128,7 @@ const products: Product[] = [
     variants: ["Fresh tubers", "Processed chunks"],
     unit: "Per kg / sack",
     minOrder: "1 sack (50 kg)",
-    unsplashId: "photo-1604335399105-a0c585fd81a1",
+    unsplashId: "photo-1757283961570-682154747d9c",
   },
   {
     id: "plantain-suckers",
@@ -142,7 +142,7 @@ const products: Product[] = [
     badge: "Certified",
     unit: "Per sucker",
     minOrder: "20 suckers",
-    unsplashId: "photo-1585559604959-2cb26c9e5f5a",
+    unsplashId: "photo-1691755603251-4588dfb7a8f1",
   },
   {
     id: "vegetable-seedlings",
@@ -182,7 +182,7 @@ const products: Product[] = [
     badge: "Eco-Friendly",
     unit: "Per bag / sack",
     minOrder: "1 sack (25 kg)",
-    unsplashId: "photo-1592419044706-39796d40f98c",
+    unsplashId: "photo-1584747420644-5c767eebcbe6",
   },
   {
     id: "poultry-manure",
@@ -195,7 +195,7 @@ const products: Product[] = [
     variants: ["Dried granules", "Composted blend"],
     unit: "Per sack (50 kg)",
     minOrder: "2 sacks",
-    unsplashId: "photo-1464226184884-fa280b87c399",
+    unsplashId: "photo-1784285142743-71b20648d416",
   },
   {
     id: "smoked-chicken",
@@ -208,7 +208,7 @@ const products: Product[] = [
     variants: ["Whole bird", "Half bird", "Pieces"],
     unit: "Per bird / kg",
     minOrder: "3 birds",
-    unsplashId: "photo-1598515214211-89d3c73ae83b",
+    unsplashId: "photo-1630564510761-a560db92a09b",
   },
   {
     id: "cassava-flour",
@@ -222,7 +222,7 @@ const products: Product[] = [
     badge: "New",
     unit: "Per pack / bag",
     minOrder: "5 × 1 kg packs",
-    unsplashId: "photo-1574323347407-f5e1ad6d020b",
+    unsplashId: "photo-1630926732882-880981e40fe0",
   },
   {
     id: "starter-consult",
