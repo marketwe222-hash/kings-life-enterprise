@@ -21,7 +21,7 @@ const blocks = [
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="about" className="w-full px-6 py-24">
       <div className="glass rounded-3xl p-10 md:p-14 grid md:grid-cols-2 gap-16 items-center">
         <div>
           <h2 className="text-3xl font-bold mb-5">

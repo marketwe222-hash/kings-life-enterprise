@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { photo } from "@/lib/images";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -26,7 +27,7 @@ const crops = [
     name: "Plantain",
     icon: "🍌",
     image:
-      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1571771894821-ce9b6c11b08e", 800),
     tagline: "West Africa's staple crop",
     description: "Premium quality plantain from our organic farms",
     benefits: [
@@ -40,7 +41,7 @@ const crops = [
     name: "Cassava",
     icon: "🥔",
     image:
-      "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1596040033229-a9821ebd058d", 800),
     tagline: "Drought-resistant powerhouse",
     description: "Drought-resistant cassava for food and industrial use",
     benefits: ["Multiple varieties", "High starch content", "Long shelf life"],
@@ -50,7 +51,7 @@ const crops = [
     name: "Maize",
     icon: "🌽",
     image:
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1558618666-fcd25c85cd64", 800),
     tagline: "Golden grain, superior yield",
     description: "Hybrid maize varieties with superior yields",
     benefits: ["Fast growing", "High nutrition", "Market ready"],
@@ -60,7 +61,7 @@ const crops = [
     name: "Cocoa",
     icon: "🍫",
     image:
-      "https://images.unsplash.com/photo-1606312619070-d48b8c7b2f3e?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1606312619070-d48b8c7b2f3e", 800),
     tagline: "Premium beans for export",
     description: "Premium cocoa beans for export and local processing",
     benefits: ["Fair trade certified", "Rich flavor", "Sustainable farming"],
@@ -70,7 +71,7 @@ const crops = [
     name: "Palm Oil",
     icon: "🌴",
     image:
-      "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1587049352846-4a222e784d38", 800),
     tagline: "Ethical, sustainable extraction",
     description: "Sustainable palm oil production",
     benefits: ["High oil content", "Organic methods", "Ethical sourcing"],
@@ -80,7 +81,7 @@ const crops = [
     name: "Vegetables",
     icon: "🥬",
     image:
-      "https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1597362925123-77861d3fbac7", 800),
     tagline: "Fresh from field to table",
     description: "Fresh seasonal vegetables grown organically",
     benefits: ["Pesticide-free", "Daily harvest", "Local delivery"],
@@ -368,7 +369,7 @@ export default function PlantationsPage() {
         className="relative h-[65vh] min-h-[520px] flex items-center justify-center overflow-hidden"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=80')",
+            `url('${photo("photo-1500382017468-9049fed747ef", 1600)}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -424,7 +425,7 @@ export default function PlantationsPage() {
         className="py-12"
         style={{ background: "var(--color-primary-900)" }}
       >
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
             {stats.map((stat, i) => (
               <motion.div
@@ -449,7 +450,7 @@ export default function PlantationsPage() {
 
       {/* ── Crops — immersive image cards ───────────────────────── */}
       <section id="crops" className="py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 20 }}
@@ -485,7 +486,7 @@ export default function PlantationsPage() {
 
       {/* ── Process ─────────────────────────────────────────────── */}
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <motion.div
             className="text-center mb-14"
             initial={{ opacity: 0, y: 20 }}
@@ -546,7 +547,7 @@ export default function PlantationsPage() {
         className="py-20 text-white"
         style={{ background: "var(--gradient-primary)" }}
       >
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}

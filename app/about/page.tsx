@@ -237,7 +237,7 @@ export default function AboutPage() {
 
       {/* ── Why Choose Us ── */}
       <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="w-full px-6">
           <FadeIn className="text-center mb-14">
             <span
               className="text-xs font-bold uppercase tracking-widest"
@@ -387,7 +387,7 @@ export default function AboutPage() {
         className="py-20"
         style={{ background: "var(--color-primary-50)" }}
       >
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="w-full px-6">
           <FadeIn className="text-center mb-14">
             <span
               className="text-xs font-bold uppercase tracking-widest"
@@ -519,7 +519,7 @@ export default function AboutPage() {
         className="py-20"
         style={{ background: "var(--color-primary-50)" }}
       >
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="w-full px-6">
           <FadeIn className="text-center mb-14">
             <span
               className="text-xs font-bold uppercase tracking-widest"
@@ -585,7 +585,7 @@ export default function AboutPage() {
 
       {/* ── Certifications ── */}
       <section className="py-20 bg-white">
-        <div className="max-w-5xl mx-auto px-6">
+        <div className="w-full px-6">
           <FadeIn className="text-center mb-14">
             <span
               className="text-xs font-bold uppercase tracking-widest"
@@ -651,7 +651,7 @@ export default function AboutPage() {
                 whileTap={{ scale: 0.97 }}
               >
                 <Link
-                  href="/contact"
+                  href="#book"
                   className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-sm bg-white shadow-lg"
                   style={{ color: "var(--color-primary-800)" }}
                 >

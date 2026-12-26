@@ -20,6 +20,7 @@ import {
   Quote,
 } from "lucide-react";
 import { useRef, useState } from "react";
+import { photo } from "@/lib/images";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -31,7 +32,7 @@ const milestones = [
     description:
       "Kings Life SARL was founded on 3 hectares of land in Obili, Yaoundé, with a single dream — to bring honest, organic food to Cameroonian families.",
     image:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1500382017468-9049fed747ef", 800),
     icon: "🌱",
   },
   {
@@ -40,7 +41,7 @@ const milestones = [
     description:
       "Our first full harvest of plantain and cassava — 4 tonnes delivered to local markets. The farm survived COVID-19 disruptions through direct community sales.",
     image:
-      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1574323347407-f5e1ad6d020b", 800),
     icon: "🌾",
   },
   {
@@ -49,7 +50,7 @@ const milestones = [
     description:
       "We opened our on-site nursery, propagating over 5,000 seedlings in year one. Local farmers began sourcing certified planting material directly from us.",
     image:
-      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1416879595882-3373a0480b5b", 800),
     icon: "🪴",
   },
   {
@@ -58,7 +59,7 @@ const milestones = [
     description:
       "A 500-bird poultry house was added, bringing free-range broilers and laying hens to our product range. Mortality stayed below 2% from day one.",
     image:
-      "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1548550023-2bdb3c5beed7", 800),
     icon: "🐔",
   },
   {
@@ -67,7 +68,7 @@ const milestones = [
     description:
       "Received formal recognition from Cameroon's Ministry of Agriculture for our sustainable farming practices and zero-chemical commitment.",
     image:
-      "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1560493676-04071c5f467b", 800),
     icon: "🏆",
   },
   {
@@ -76,7 +77,7 @@ const milestones = [
     description:
       "The farm expanded to 50+ hectares across two sites. We now supply restaurants, wholesale markets and individual families across Yaoundé every week.",
     image:
-      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80&auto=format&fit=crop",
+      photo("photo-1625246333195-78d9c38ad449", 800),
     icon: "🗺️",
   },
 ];
@@ -88,7 +89,7 @@ const zones = [
     hectares: "32 ha",
     crops: "Plantain · Cassava · Maize · Cocoa · Palm Oil",
     image:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1500382017468-9049fed747ef", 900),
     description:
       "Our main cultivation fields stretch across 32 hectares of fertile Cameroonian soil. Enriched with organic compost and managed with zero synthetic chemicals.",
     color: "#2e8b47",
@@ -98,7 +99,7 @@ const zones = [
     hectares: "2 ha",
     crops: "Broilers · Layers · Guinea Fowl · Turkeys",
     image:
-      "https://images.unsplash.com/photo-1612170153139-6f881ff067e0?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1612170153139-6f881ff067e0", 900),
     description:
       "Three ventilated poultry houses with outdoor paddocks for free-range access. Birds are raised on custom organic feed formulated on-site.",
     color: "#b45309",
@@ -108,7 +109,7 @@ const zones = [
     hectares: "4 ha",
     crops: "Fruit Trees · Ornamentals · Medicinal Plants",
     image:
-      "https://images.unsplash.com/photo-1749372527996-6db07fc8a0a1?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1749372527996-6db07fc8a0a1", 900),
     description:
       "Shade houses and open nursery beds producing 15,000+ seedlings per season. The propagation hub for our farm and external clients alike.",
     color: "#0d9488",
@@ -118,7 +119,7 @@ const zones = [
     hectares: "12 ha",
     crops: "Irrigation · Rainwater Harvesting · Organic Compost",
     image:
-      "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1530836369250-ef72a3f5cda8", 900),
     description:
       "A network of water channels, storage tanks and composting bays forms the backbone of our closed-loop farming system. Nothing goes to waste.",
     color: "#2563eb",
@@ -178,32 +179,32 @@ const team = [
 // ── Gallery ───────────────────────────────────────────────────────────
 const gallery = [
   {
-    src: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80&auto=format&fit=crop",
+    src: photo("photo-1625246333195-78d9c38ad449", 800),
     caption: "Maize rows at sunrise",
     span: "col-span-2 row-span-2",
   },
   {
-    src: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80&auto=format&fit=crop",
+    src: photo("photo-1574323347407-f5e1ad6d020b", 600),
     caption: "Harvest season",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600&q=80&auto=format&fit=crop",
+    src: photo("photo-1560493676-04071c5f467b", 600),
     caption: "Poultry free-range paddock",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80&auto=format&fit=crop",
+    src: photo("photo-1416879595882-3373a0480b5b", 600),
     caption: "Nursery seedlings",
     span: "col-span-1 row-span-2",
   },
   {
-    src: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&q=80&auto=format&fit=crop",
+    src: photo("photo-1530836369250-ef72a3f5cda8", 600),
     caption: "Irrigation channels",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80&auto=format&fit=crop",
+    src: photo("photo-1500382017468-9049fed747ef", 600),
     caption: "Plantation fields at dusk",
     span: "col-span-2 row-span-1",
   },
@@ -233,7 +234,7 @@ function ParallaxHero() {
     <section ref={ref} className="relative h-screen overflow-hidden">
       <motion.div className="absolute inset-0" style={{ y }}>
         <img
-          src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1920&q=80&auto=format&fit=crop"
+          src={photo("photo-1625246333195-78d9c38ad449", 1920)}
           alt="Kings Life Farm"
           className="w-full h-full object-cover scale-110"
         />
@@ -252,7 +253,7 @@ function ParallaxHero() {
 
       <motion.div
         style={{ opacity }}
-        className="relative z-10 h-full flex flex-col justify-end pb-20 px-8 md:px-16 max-w-7xl mx-auto"
+        className="w-full relative z-10 h-full flex flex-col justify-end pb-20 px-8 md:px-16"
       >
         <motion.div
           initial={{ opacity: 0, y: 60 }}
@@ -534,7 +535,7 @@ export default function OurFarmPage() {
         style={{ background: "var(--color-primary-900)" }}
         className="py-12"
       >
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
             {stats.map((s, i) => (
               <motion.div
@@ -562,7 +563,7 @@ export default function OurFarmPage() {
 
       {/* ── Timeline ──────────────────────────────────────────────── */}
       <section id="story" className="py-28 px-6 overflow-hidden">
-        <div className="max-w-6xl mx-auto">
+        <div className="w-full">
           <motion.div
             className="mb-20 max-w-xl"
             initial={{ opacity: 0, y: 30 }}
@@ -607,7 +608,7 @@ export default function OurFarmPage() {
         className="py-24 px-6"
         style={{ background: "#f5faf6" }}
       >
-        <div className="max-w-7xl mx-auto">
+        <div className="w-full">
           <motion.div
             className="mb-14"
             initial={{ opacity: 0, y: 20 }}
@@ -647,7 +648,7 @@ export default function OurFarmPage() {
 
       {/* ── Climate & Location ────────────────────────────────────── */}
       <section className="py-24 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
+        <div className="w-full">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -40 }}
@@ -657,7 +658,7 @@ export default function OurFarmPage() {
             >
               <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80&auto=format&fit=crop"
+                  src={photo("photo-1500382017468-9049fed747ef", 800)}
                   alt="Farm aerial"
                   className="w-full h-80 object-cover"
                 />
@@ -805,7 +806,7 @@ export default function OurFarmPage() {
 
       {/* ── Team ──────────────────────────────────────────────────── */}
       <section className="py-24 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
+        <div className="w-full">
           <motion.div
             className="mb-14"
             initial={{ opacity: 0, y: 20 }}
@@ -879,7 +880,7 @@ export default function OurFarmPage() {
 
       {/* ── Gallery ───────────────────────────────────────────────── */}
       <section className="py-24 px-6" style={{ background: "#f5faf6" }}>
-        <div className="max-w-7xl mx-auto">
+        <div className="w-full">
           <motion.div
             className="mb-12"
             initial={{ opacity: 0, y: 20 }}

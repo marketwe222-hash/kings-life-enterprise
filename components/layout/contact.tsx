@@ -2,7 +2,7 @@
 
 export function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="contact" className="w-full px-6 py-24">
       <div className="glass rounded-3xl px-10 py-16 text-center relative overflow-hidden">
         {/* background glow */}
         <div className="absolute inset-0 -z-10 pointer-events-none">

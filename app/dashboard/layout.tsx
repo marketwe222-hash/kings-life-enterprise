@@ -4,6 +4,7 @@ import { useEffect, ReactNode, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/contexts/auth-context";
+import { Logo } from "@/components/shared/logo";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import {
   LayoutDashboard,
@@ -15,11 +16,17 @@ import {
   X,
   ChevronRight,
   UserCircle,
+  Images,
+  Newspaper,
+  CalendarDays,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/dashboard/bookings", label: "Bookings", icon: CalendarDays },
+  { href: "/dashboard/gallery", label: "Gallery", icon: Images },
+  { href: "/dashboard/posts", label: "Blog", icon: Newspaper },
   { href: "/dashboard/users", label: "Users", icon: Users },
   { href: "/dashboard/content", label: "Content", icon: FileText },
   { href: "/dashboard/profile", label: "Profile", icon: UserCircle },
@@ -47,17 +54,14 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   const SidebarContent = () => (
     <>
       <div className="flex items-center gap-2.5 px-4 py-5 border-b border-[var(--color-border)]">
-        <span className="h-8 w-8 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-          K
-        </span>
-        <span className="font-semibold text-[var(--color-text)]">
-          Kings Life
-        </span>
+        <Logo size={40} />
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">
         {NAV.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href;
+          const active =
+            pathname === href ||
+            (href !== "/dashboard" && pathname.startsWith(`${href}/`));
           return (
             <Link
               key={href}

@@ -19,6 +19,7 @@ import {
   Search,
 } from "lucide-react";
 import { useState, useMemo } from "react";
+import { photo } from "@/lib/images";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -41,7 +42,7 @@ const plants = [
     category: "Fruit Trees",
     emoji: "🥑",
     image:
-      "https://images.unsplash.com/photo-1601039641847-7857b994d704?w=700&q=80&auto=format&fit=crop",
+      photo("photo-1601039641847-7857b994d704", 700),
     tagline: "Hass & Fuerte varieties",
     description:
       "Grafted Hass and Fuerte avocado seedlings, 6–8 months old, ready for field planting. Produces fruit within 2–3 years of transplant.",
@@ -64,7 +65,7 @@ const plants = [
     category: "Ornamentals",
     emoji: "🌺",
     image:
-      "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=700&q=80&auto=format&fit=crop",
+      photo("photo-1587300003388-59208cc962cb", 700),
     tagline: "Vivid year-round blooms",
     description:
       "Multi-coloured Hibiscus shrubs ideal for hedging, pot displays and garden borders. Low maintenance, thrives in tropical heat.",
@@ -87,7 +88,7 @@ const plants = [
     category: "Fruit Trees",
     emoji: "🥭",
     image:
-      "https://images.unsplash.com/photo-1591073113125-e46713c829ed?w=700&q=80&auto=format&fit=crop",
+      photo("photo-1591073113125-e46713c829ed", 700),
     tagline: "Alphonso & Kent varieties",
     description:
       "Premium grafted mango seedlings with proven high-yield genetics. Suited to Cameroonian highland and lowland climates alike.",
@@ -110,7 +111,7 @@ const plants = [
     category: "Shade Trees",
     emoji: "🌿",
     image:
-      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=700&q=80&auto=format&fit=crop",
+      photo("photo-1502082553048-f009c37129b9", 700),
     tagline: "Fast-growing, aromatic",
     description:
       "Rapid-growing shade and timber tree widely used for windbreaks, reforestation and firewood. Reaches 5m in 18 months.",
@@ -133,7 +134,7 @@ const plants = [
     category: "Medicinal",
     emoji: "🌱",
     image:
-      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=80&auto=format&fit=crop",
+      photo("photo-1416879595882-3373a0480b5b", 700),
     tagline: "The miracle tree",
     description:
       "Superfood tree with edible leaves, pods and seeds. Exceptionally drought-tolerant. Used medicinally and as a nutritional supplement across Central Africa.",
@@ -156,7 +157,7 @@ const plants = [
     category: "Hedging",
     emoji: "🌸",
     image:
-      "https://images.unsplash.com/photo-1596133894082-a1b03e06e58d?w=700&q=80&auto=format&fit=crop",
+      photo("photo-1596133894082-a1b03e06e58d", 700),
     tagline: "Vibrant security hedging",
     description:
       "Dense thorned hedging plant with spectacular bracts in pink, purple and orange. Forms an impenetrable boundary while adding striking colour.",
@@ -179,7 +180,7 @@ const plants = [
     category: "Fruit Trees",
     emoji: "🍊",
     image:
-      "https://images.unsplash.com/photo-1547514701-42782101795e?w=700&q=80&auto=format&fit=crop",
+      photo("photo-1547514701-42782101795e", 700),
     tagline: "Orange, lemon & lime",
     description:
       "Grafted citrus bundle — Valencia orange, Eureka lemon and Persian lime — all on vigorous rootstock suited to Yaoundé's elevation.",
@@ -202,7 +203,7 @@ const plants = [
     category: "Ornamentals",
     emoji: "🌴",
     image:
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80&auto=format&fit=crop",
+      photo("photo-1558618666-fcd25c85cd64", 700),
     tagline: "Tropical elegance indoors & out",
     description:
       "Areca palms for indoor and outdoor tropical landscaping. Excellent air purifiers. Supplied in 20L pots ready for immediate display.",
@@ -687,7 +688,7 @@ export default function NurseriesPage() {
         {/* Right — full-bleed image mosaic */}
         <div className="relative lg:w-[55%] h-72 lg:h-auto overflow-hidden">
           <motion.img
-            src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1200&q=80&auto=format&fit=crop"
+            src={photo("photo-1466692476868-aef1dfb1e735", 1200)}
             alt="Nursery"
             className="w-full h-full object-cover"
             initial={{ scale: 1.1 }}
@@ -734,7 +735,7 @@ export default function NurseriesPage() {
 
       {/* ── Catalogue ────────────────────────────────────────────── */}
       <section id="catalogue" className="py-24 px-6">
-        <div className="max-w-7xl mx-auto">
+        <div className="w-full">
           {/* Header + filters */}
           <motion.div
             className="mb-12"
@@ -843,7 +844,7 @@ export default function NurseriesPage() {
 
       {/* ── Process ──────────────────────────────────────────────── */}
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <motion.div
             className="text-center mb-14"
             initial={{ opacity: 0, y: 20 }}
@@ -913,7 +914,7 @@ export default function NurseriesPage() {
 
       {/* ── Testimonials ─────────────────────────────────────────── */}
       <section className="py-20 px-6" style={{ background: "#f0faf2" }}>
-        <div className="max-w-7xl mx-auto">
+        <div className="w-full">
           <motion.div
             className="mb-12 text-center"
             initial={{ opacity: 0, y: 20 }}

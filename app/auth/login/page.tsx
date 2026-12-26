@@ -3,6 +3,7 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import { Logo } from "@/components/shared/logo";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 
 export default function LoginPage() {
@@ -38,14 +39,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         {/* Brand */}
         <div className="mb-8 text-center">
-          <span className="inline-flex items-center gap-2">
-            <span className="h-9 w-9 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold text-lg">
-              K
-            </span>
-            <span className="text-xl font-semibold text-[var(--color-text)]">
-              Kings Life
-            </span>
-          </span>
+          <Logo size={72} />
           <p className="mt-2 text-sm text-[var(--color-text-muted)]">
             Admin sign in
           </p>

@@ -4,27 +4,28 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Leaf, ChevronLeft, ChevronRight } from "lucide-react";
+import { localImage, photo } from "@/lib/images";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
 const slides = [
   {
     image:
-      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1920&q=80&auto=format&fit=crop",
+      photo("photo-1625246333195-78d9c38ad449", 1920),
     title: "Modern Agriculture Solutions",
     description:
       "Innovative farming techniques for sustainable growth and maximum yield",
     gradient: "from-green-950/90 via-green-900/70 to-green-800/40",
   },
   {
-    image: "images/poultry.png",
+    image: localImage("poultry.png"),
     title: "Professional Poultry Farming",
     description:
       "Expert consultation for profitable and sustainable poultry operations",
     gradient: "from-emerald-950/90 via-emerald-900/70 to-emerald-800/40",
   },
   {
-    image: "/images/plantation.png",
+    image: localImage("plantation.png"),
     title: "Oil & Plantation Management",
     description:
       "Maximize productivity with professional plantation consulting services",
@@ -32,7 +33,7 @@ const slides = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=1920&q=80&auto=format&fit=crop",
+      photo("photo-1592982537447-7440770cbfc9", 1920),
     title: "Sustainable Farming Practices",
     description: "Eco-friendly solutions for long-term agricultural success",
     gradient: "from-lime-950/90 via-lime-900/70 to-lime-800/40",
@@ -100,7 +101,7 @@ export function Hero() {
 
       {/* Content overlay */}
       <div className="relative z-10 h-full flex items-center">
-        <div className="w-full max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <div className="max-w-3xl">
             <AnimatePresence mode="wait">
               <motion.div
@@ -182,7 +183,7 @@ export function Hero() {
       {/* Navigation buttons */}
       <button
         onClick={prevSlide}
-        className="absolute left-6 top-1/2 -translate-y-1/2 h-14 w-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white/30 transition-all z-20 hover:scale-110"
+        className="absolute left-6 bottom-6 hidden md:flex h-12 w-12 rounded-full bg-white/20 backdrop-blur-md border border-white/30 items-center justify-center text-white hover:bg-white/30 transition-all z-20 hover:scale-110"
         aria-label="Previous slide"
       >
         <ChevronLeft size={28} />
@@ -190,7 +191,7 @@ export function Hero() {
 
       <button
         onClick={nextSlide}
-        className="absolute right-6 top-1/2 -translate-y-1/2 h-14 w-14 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white/30 transition-all z-20 hover:scale-110"
+        className="absolute left-[5.5rem] bottom-6 hidden md:flex h-12 w-12 rounded-full bg-white/20 backdrop-blur-md border border-white/30 items-center justify-center text-white hover:bg-white/30 transition-all z-20 hover:scale-110"
         aria-label="Next slide"
       >
         <ChevronRight size={28} />

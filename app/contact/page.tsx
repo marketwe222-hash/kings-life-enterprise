@@ -5,6 +5,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import { photo } from "@/lib/images";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -486,7 +487,7 @@ export default function ContactPage() {
 
       {/* ══ Main: form + info ═════════════════════════════════════════ */}
       <section className="bg-white pb-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 -mt-20 relative z-10">
+        <div className="w-full px-4 sm:px-6 -mt-20 relative z-10">
           <div className="grid lg:grid-cols-5 gap-6 items-start">
             {/* ── Form card (3/5) ── */}
             <FadeIn direction="left" className="lg:col-span-3">
@@ -662,7 +663,7 @@ export default function ContactPage() {
                 style={{ height: "180px" }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+                  src={photo("photo-1500382017468-9049fed747ef", 800)}
                   alt="Kings Life Farm"
                   className="w-full h-full object-cover"
                 />
@@ -688,7 +689,7 @@ export default function ContactPage() {
 
       {/* ══ Map section ═══════════════════════════════════════════════ */}
       <section className="pb-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="w-full px-4 sm:px-6">
           <FadeIn className="mb-8">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div>

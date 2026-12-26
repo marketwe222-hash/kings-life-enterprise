@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/shared/logo";
 import { usePathname } from "next/navigation";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -22,11 +23,12 @@ const links = [
       { href: "/services/poultry", label: "🐔 Poultry Farming" },
       { href: "/services/plantations", label: "🌿 Plantations" },
       { href: "/services/nurseries", label: "🌱 Nurseries" },
-      { href: "/services/consultation", label: "📋 Farm Consultancy" },
+      { href: "#book", label: "📋 Farm Consultancy" },
     ],
   },
   { href: "/farm", label: "Our Farm" },
   { href: "/products", label: "Products" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -56,6 +58,9 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [lastScrollY]);
+
+  // The dashboard has its own menu
+  if (/^\/dashboard(\/|$)/.test(pathname)) return null;
 
   const isActive = (href: string) => pathname === href;
 
@@ -126,30 +131,11 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+        <div className="w-full flex h-16 items-center justify-between px-6">
           {/* Logo */}
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-            <Link href="/" className="flex items-center gap-2.5">
-              <span
-                className="h-9 w-9 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-md"
-                style={{ background: "var(--gradient-primary)" }}
-              >
-                K
-              </span>
-              <div>
-                <p
-                  className="font-bold text-sm leading-tight"
-                  style={{ color: "var(--color-primary-900)" }}
-                >
-                  Kings Life
-                </p>
-                <p
-                  className="text-[10px] leading-tight tracking-wide uppercase"
-                  style={{ color: "var(--color-primary-600)" }}
-                >
-                  SARL
-                </p>
-              </div>
+            <Link href="/" aria-label="King's Life SARL, home" className="block">
+              <Logo onWhite />
             </Link>
           </motion.div>
 
@@ -279,7 +265,7 @@ export function Navbar() {
               whileTap={{ scale: 0.97 }}
             >
               <Link
-                href="/contact"
+                href="#book"
                 className="rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-md flex items-center gap-1.5"
                 style={{ background: "var(--gradient-primary)" }}
               >
@@ -400,7 +386,7 @@ export function Navbar() {
                 }}
               >
                 <Link
-                  href="/contact"
+                  href="#book"
                   onClick={() => setOpen(false)}
                   className="block rounded-xl px-4 py-2.5 text-center text-sm font-semibold mt-3 text-white"
                   style={{ background: "var(--gradient-primary)" }}

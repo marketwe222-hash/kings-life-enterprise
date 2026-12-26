@@ -20,6 +20,11 @@ export default async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/auth/login", nextUrl));
   }
 
+  // Logged in, but not an admin → back to the public site
+  if (isDashboardRoute && token?.role !== "ADMIN") {
+    return NextResponse.redirect(new URL("/", nextUrl));
+  }
+
   // Public pages (including "/") pass through freely
   return NextResponse.next();
 }

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Playfair_Display, Inter } from "next/font/google";
 import { Providers } from "@/contexts/providers";
 import "../app/globals.css";
 import { Navbar } from "@/components/layout/navbar";
+import { BookingPopup } from "@/components/booking/booking-popup";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({
@@ -24,8 +25,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.kingslifeenterprises.com"),
   title: "Kings Life SARL",
-  description: "Kings Life SARL Management Platform",
+  description:
+    "Kings Life SARL: modern agriculture for a better tomorrow. Poultry, plantations, nurseries and farm consultancy in Yaoundé, Cameroon.",
 };
 
 export default function RootLayout({
@@ -42,6 +45,7 @@ export default function RootLayout({
           <Navbar />
 
           {children}
+          <BookingPopup />
         </Providers>
       </body>
     </html>

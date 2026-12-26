@@ -2,49 +2,42 @@
 
 // components/layout/Gallery.tsx
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
+import type { GalleryPhoto } from "@/lib/gallery";
 
-const gallery = [
-  {
-    src: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80&auto=format&fit=crop",
-    caption: "Maize rows at sunrise",
-    span: "col-span-2 row-span-2",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80&auto=format&fit=crop",
-    caption: "Harvest season",
-    span: "col-span-1 row-span-1",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600&q=80&auto=format&fit=crop",
-    caption: "Poultry free-range paddock",
-    span: "col-span-1 row-span-1",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80&auto=format&fit=crop",
-    caption: "Nursery seedlings",
-    span: "col-span-1 row-span-2",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&q=80&auto=format&fit=crop",
-    caption: "Irrigation channels",
-    span: "col-span-1 row-span-1",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80&auto=format&fit=crop",
-    caption: "Plantation fields at dusk",
-    span: "col-span-2 row-span-1",
-  },
+// Tile shapes on wide screens. The pattern repeats every six photos.
+const SHAPES = [
+  "md:col-span-2 md:row-span-2",
+  "",
+  "",
+  "md:row-span-2",
+  "",
+  "md:col-span-2",
 ];
 
-export function Gallery() {
+export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   const [lightbox, setLightbox] = useState<{
     src: string;
     caption: string;
   } | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setLightbox(null);
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [lightbox]);
+
+  if (photos.length === 0) return null;
+
   return (
     <section className="py-24 px-6" style={{ background: "#f5faf6" }}>
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full">
         <motion.div
           className="mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -69,30 +62,26 @@ export function Gallery() {
           >
             Farm Gallery
           </h2>
-          <p className="text-gray-400 text-sm mt-2">
+          <p className="text-gray-600 text-sm mt-2">
             Click any photo to expand
           </p>
         </motion.div>
 
         {/* Bento grid */}
-        <div
-          className="grid gap-3"
-          style={{
-            gridTemplateColumns: "repeat(4, 1fr)",
-            gridTemplateRows: "repeat(3, 200px)",
-          }}
-        >
-          {gallery.map((img, i) => (
-            <motion.div
-              key={i}
+        <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[160px] md:auto-rows-[clamp(200px,17vw,320px)] grid-flow-dense gap-3">
+          {photos.map((img, i) => (
+            <motion.button
+              type="button"
+              key={img.id}
+              aria-label={`Enlarge photo: ${img.caption || "farm photo"}`}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.07, duration: 0.5 }}
+              transition={{ delay: (i % 6) * 0.07, duration: 0.5 }}
               onClick={() =>
                 setLightbox({ src: img.src, caption: img.caption })
               }
-              className={`relative overflow-hidden rounded-2xl cursor-zoom-in group ${img.span}`}
+              className={`relative overflow-hidden rounded-2xl cursor-zoom-in group ${SHAPES[i % SHAPES.length]}`}
             >
               <motion.img
                 src={img.src}
@@ -103,14 +92,44 @@ export function Gallery() {
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300" />
               <div className="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="text-xs font-semibold text-white bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full">
-                  {img.caption}
-                </span>
+                {img.caption && (
+                  <span className="text-xs font-semibold text-white bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full">
+                    {img.caption}
+                  </span>
+                )}
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
       </div>
+
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.caption || "Farm photo"}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/90 p-4 cursor-zoom-out"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            autoFocus
+            aria-label="Close"
+            className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white hover:bg-white/30"
+          >
+            <X size={22} />
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={lightbox.src}
+            alt={lightbox.caption}
+            className="max-h-[80vh] max-w-full rounded-xl object-contain"
+          />
+          {lightbox.caption && (
+            <p className="text-sm font-semibold text-white">{lightbox.caption}</p>
+          )}
+        </div>
+      )}
     </section>
   );
 }

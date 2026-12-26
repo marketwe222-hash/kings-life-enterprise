@@ -30,7 +30,7 @@ export function Footer() {
       </div>
 
       <motion.div
-        className="mx-auto max-w-6xl px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+        className="w-full px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4"
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
@@ -41,12 +41,8 @@ export function Footer() {
           className="flex items-center gap-2 text-sm"
           style={{ color: "rgba(255,255,255,0.70)" }}
         >
-          <span
-            className="h-5 w-5 rounded flex items-center justify-center text-white font-bold text-xs"
-            style={{ background: "var(--color-primary-600)" }}
-          >
-            K
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo-badge.png" alt="" width={48} height={48} />
           <span>
             © {new Date().getFullYear()} Kings Life SARL. All rights
             reserved.

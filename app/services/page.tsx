@@ -6,6 +6,7 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { photo } from "@/lib/images";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -120,7 +121,7 @@ const services = [
   },
   {
     id: "consultation",
-    href: "/services/consultation",
+    href: "#book",
     emoji: "📋",
     label: "Farm Consultancy",
     tagline: "Expert guidance from seed to profit",
@@ -195,7 +196,7 @@ function ServiceCard({
           onMouseLeave={() => setHovered(false)}
         >
           <motion.img
-            src={`https://images.unsplash.com/${svc.unsplashId}?auto=format&fit=crop&w=900&q=80`}
+            src={photo(svc.unsplashId, 900)}
             alt={svc.label}
             className="w-full h-full object-cover absolute inset-0"
             animate={{ scale: hovered ? 1.07 : 1 }}
@@ -325,7 +326,7 @@ function ServiceCard({
               whileTap={{ scale: 0.97 }}
             >
               <Link
-                href="/contact"
+                href="#book"
                 className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold"
                 style={{
                   background: "var(--color-primary-50)",
@@ -458,7 +459,7 @@ export default function ServicesPage() {
 
       {/* ══ Services list ══════════════════════════════════════════════ */}
       <section className="bg-white py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+        <div className="w-full px-4 sm:px-6 space-y-10">
           {services.map((svc, i) => (
             <div key={svc.id} id={svc.id}>
               <ServiceCard svc={svc} index={i} />
@@ -472,7 +473,7 @@ export default function ServicesPage() {
         className="py-20"
         style={{ background: "var(--color-primary-50)" }}
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="w-full px-4 sm:px-6">
           <FadeIn className="text-center mb-14">
             <span
               className="text-xs font-bold uppercase tracking-widest"
@@ -538,7 +539,7 @@ export default function ServicesPage() {
 
       {/* ══ Why Kings Life ════════════════════════════════════════════ */}
       <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="w-full px-4 sm:px-6">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
             <FadeIn direction="left">
               <span
@@ -633,7 +634,7 @@ export default function ServicesPage() {
                     style={{ height: img.span ? "180px" : "200px" }}
                   >
                     <img
-                      src={`https://images.unsplash.com/${img.id}?auto=format&fit=crop&w=600&q=80`}
+                      src={photo(img.id, 600)}
                       alt="Kings Life Farm"
                       className="w-full h-full object-cover"
                     />
@@ -650,7 +651,7 @@ export default function ServicesPage() {
         className="py-20"
         style={{ background: "var(--color-primary-50)" }}
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="w-full px-4 sm:px-6">
           <FadeIn className="text-center mb-12">
             <span
               className="text-xs font-bold uppercase tracking-widest"
@@ -775,7 +776,7 @@ export default function ServicesPage() {
                 whileTap={{ scale: 0.97 }}
               >
                 <Link
-                  href="/contact"
+                  href="#book"
                   className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 font-bold text-sm bg-white shadow-lg"
                   style={{ color: "var(--color-primary-800)" }}
                 >

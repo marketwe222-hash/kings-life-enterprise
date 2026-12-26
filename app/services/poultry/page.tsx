@@ -16,6 +16,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useState } from "react";
+import { photo } from "@/lib/images";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -27,7 +28,7 @@ const birds = [
     breed: "ISA Brown & Lohmann",
     emoji: "🐔",
     image:
-      "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1548550023-2bdb3c5beed7", 900),
     tagline: "280+ eggs per year",
     description:
       "Our ISA Brown and Lohmann laying hens are raised in enriched environments, producing consistently large, nutritious eggs with deep golden yolks.",
@@ -47,7 +48,7 @@ const birds = [
     breed: "Cobb 500 & Ross 308",
     emoji: "🍗",
     image:
-      "https://images.unsplash.com/photo-1612170153139-6f881ff067e0?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1612170153139-6f881ff067e0", 900),
     tagline: "Market-ready in 6 weeks",
     description:
       "Fast-growing Cobb 500 broilers raised on organic feed with strict biosecurity. Superior feed conversion ratio means leaner, tastier meat.",
@@ -67,7 +68,7 @@ const birds = [
     breed: "British United & Nicholas",
     emoji: "🦃",
     image:
-      "https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1574672280600-4accfa5b6f98", 900),
     tagline: "Premium festive birds",
     description:
       "Slow-grown Nicholas White turkeys for premium meat quality. Our turkeys roam outdoor paddocks and are finished on grain for exceptional flavour.",
@@ -87,7 +88,7 @@ const birds = [
     breed: "Helmeted Guinea",
     emoji: "🐦",
     image:
-      "https://images.unsplash.com/photo-1589652717521-10c0d092dea9?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1589652717521-10c0d092dea9", 900),
     tagline: "Gamey, lean, delicious",
     description:
       "Hardy Helmeted Guinea Fowl that thrive in Cameroon's climate. Lean, gamey meat popular in fine dining. Also sold live for backyard pest control.",
@@ -107,7 +108,7 @@ const birds = [
     breed: "Mixed-Flock Collection",
     emoji: "🥚",
     image:
-      "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1506976785307-8732e854ad03", 900),
     tagline: "Collected fresh daily",
     description:
       "Multi-breed egg collection from free-range hens. Brown, white and speckled eggs packed in trays of 30. Bulk orders welcome for restaurants and retailers.",
@@ -127,7 +128,7 @@ const birds = [
     breed: "Vaccinated Starter Stock",
     emoji: "🐣",
     image:
-      "https://images.unsplash.com/photo-1524824267900-2b50a6b19b1d?w=900&q=80&auto=format&fit=crop",
+      photo("photo-1524824267900-2b50a6b19b1d", 900),
     tagline: "Vaccinated & certified",
     description:
       "Marek's & Newcastle vaccinated day-old chicks for broiler or layer operations. Sourced from certified hatcheries. Delivery available across Yaoundé.",
@@ -460,7 +461,7 @@ export default function PoultryPage() {
         className="relative h-[70vh] min-h-[560px] flex items-end justify-start overflow-hidden"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=1600&q=80&auto=format&fit=crop')",
+            `url('${photo("photo-1548550023-2bdb3c5beed7", 1600)}')`,
           backgroundSize: "cover",
           backgroundPosition: "center 40%",
         }}
@@ -469,7 +470,7 @@ export default function PoultryPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pb-16 w-full">
+        <div className="relative z-10 px-6 md:px-12 pb-16 w-full">
           <motion.div
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -536,7 +537,7 @@ export default function PoultryPage() {
         style={{ background: "var(--color-primary-900)" }}
         className="py-10"
       >
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
             {stats.map((s, i) => (
               <motion.div
@@ -563,7 +564,7 @@ export default function PoultryPage() {
 
       {/* ── Birds — alternating landscape cards ──────────────────── */}
       <section id="birds" className="py-24 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="w-full px-6">
           <motion.div
             className="mb-16"
             initial={{ opacity: 0, y: 20 }}
@@ -605,7 +606,7 @@ export default function PoultryPage() {
 
       {/* ── Services / Consultation ───────────────────────────────── */}
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <motion.div
             className="text-center mb-14"
             initial={{ opacity: 0, y: 20 }}
@@ -671,7 +672,7 @@ export default function PoultryPage() {
         className="py-20"
         style={{ background: "var(--gradient-primary)" }}
       >
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <motion.div
             className="text-center text-white mb-12"
             initial={{ opacity: 0, y: 20 }}

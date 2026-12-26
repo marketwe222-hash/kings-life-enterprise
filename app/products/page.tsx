@@ -6,6 +6,7 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { photo } from "@/lib/images";
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -253,7 +254,7 @@ const products: Product[] = [
 ];
 
 function unsplashUrl(id: string, w = 800) {
-  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+  return photo(id, w);
 }
 
 // ── Inquiry Modal ─────────────────────────────────────────────────
@@ -788,7 +789,7 @@ export default function ProductsPage() {
           borderColor: "var(--color-primary-100)",
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-3">
+        <div className="w-full px-4 sm:px-6 py-4 space-y-3">
           {/* Search input */}
           <div className="relative max-w-xl">
             <span
@@ -859,7 +860,7 @@ export default function ProductsPage() {
       </div>
 
       {/* ── Products grid ── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <section className="w-full px-4 sm:px-6 py-10">
         {/* Result count */}
         <div className="flex items-center justify-between mb-6">
           <p className="text-sm" style={{ color: "var(--color-primary-600)" }}>
@@ -922,7 +923,7 @@ export default function ProductsPage() {
       </section>
 
       {/* ── Bulk order banner ── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+      <section className="w-full px-4 sm:px-6 pb-14">
         <FadeIn>
           <div
             className="rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 text-white relative overflow-hidden"
