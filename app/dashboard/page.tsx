@@ -1,16 +1,29 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarDays, Images, Newspaper, PanelTop, ShoppingBasket } from "lucide-react";
+import { CalendarDays, ChartColumn, Images, Newspaper, PanelTop, ShoppingBasket } from "lucide-react";
 import { card } from "@/components/dashboard/styles";
 import { getAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/prisma";
+import { visitorsToday } from "@/lib/visits";
 
 export default async function DashboardPage() {
   const admin = await getAdmin();
   if (!admin) redirect("/auth/login");
-  const newBookings = await prisma.booking.count({ where: { status: "NEW" } });
+  const [newBookings, visitors] = await Promise.all([
+    prisma.booking.count({ where: { status: "NEW" } }),
+    visitorsToday(),
+  ]);
 
   const tasks = [
+    {
+      href: "/dashboard/visitors",
+      icon: ChartColumn,
+      title:
+        visitors === null
+          ? "Visitors"
+          : `${visitors} ${visitors === 1 ? "visitor" : "visitors"} today`,
+      text: "Who visits the site, where they are and what they look at.",
+    },
     {
       href: "/dashboard/banners",
       icon: PanelTop,

@@ -328,3 +328,25 @@ enum BookingStatus {
   COMPLETED
   CANCELLED
 }
+
+/// One visit to the public site. It ends after 30 minutes without a new page.
+/// No name, no IP address: only a random number that the browser keeps.
+model Visit {
+  id         String   @id @default(cuid())
+  visitorId  String
+  /// Two letters, e.g. "CM"
+  country    String?
+  region     String?
+  city       String?
+  /// "Phone", "Tablet" or "Computer"
+  device     String
+  /// Website the visitor came from, e.g. "facebook.com"
+  source     String?
+  /// Pages opened, in order
+  pages      String[]
+  startedAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+
+  @@index([startedAt])
+  @@index([visitorId, lastSeenAt])
+}

@@ -5,6 +5,7 @@ import "../app/globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { BookingPopup } from "@/components/booking/booking-popup";
+import { VisitCounter } from "@/components/layout/visit-counter";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({
@@ -47,6 +48,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <BookingPopup />
+          <VisitCounter />
         </Providers>
       </body>
     </html>

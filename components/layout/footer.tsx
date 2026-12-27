@@ -113,6 +113,7 @@ export function Footer() {
       {/* Extra space below, so the floating button never covers the last line */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 px-6 pb-24 pt-6 text-sm text-white/75">
         <p>© {new Date().getFullYear()} Kings Life SARL. All rights reserved.</p>
+        <Link href="/privacy" className="hover:text-white hover:underline">Privacy</Link>
         <Link
           href="/auth/login"
           className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-4 py-2 font-semibold text-white transition-colors hover:bg-white/10"

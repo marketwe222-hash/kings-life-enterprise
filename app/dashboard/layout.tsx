@@ -22,11 +22,13 @@ import {
   ShoppingBasket,
   Newspaper,
   CalendarDays,
+  ChartColumn,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/dashboard/visitors", label: "Visitors", icon: ChartColumn },
   { href: "/dashboard/bookings", label: "Bookings", icon: CalendarDays },
   { href: "/dashboard/images", label: "Photos & videos", icon: FolderOpen },
   { href: "/dashboard/banners", label: "Banners", icon: PanelTop },
